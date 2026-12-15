@@ -1,0 +1,341 @@
+{
+  "_note": "Starting points, not rules. Setup picks the pack (or several) closest to the user's field, shows the suggestions, and writes ONLY what the user confirms into cueversa.config.json, cv_rules.json and the channels list. Anything here can be renamed, removed or added to. Field packs never decide a gate on their own.",
+  "_shape": {
+    "lanes": "suggested role categories: key, label, cv_lane (a lane in cv-lanes.md), title_keywords",
+    "level_ladder": "ordered lowest first, used by score.py",
+    "term_aliases": "spelling variants merged into score.py matching",
+    "keyword_bank": "terms cv_quality.py looks for in JDs (informational keyword report)",
+    "named_term_hints": "words that make a CV bullet specific in this field (cv_quality bullet check)",
+    "credential_gates": "licences, registrations or certifications a JD can make mandatory; hard gate (f) if the user lacks one",
+    "cv_norms": "section headings and length conventions",
+    "channels": "suggested channel ids from channels-catalog.json",
+    "linkedin": "suggested filters (see shared/linkedin-filters.md)",
+    "negative_signal_examples": "examples to offer, never applied without the user saying yes"
+  },
+  "packs": [
+    {
+      "key": "software_engineering",
+      "label": "Software, infrastructure and technical customer-facing roles",
+      "lanes": [
+        {"key": "lane_backend", "label": "Backend / Software Engineering", "cv_lane": "PLATFORM", "title_keywords": ["software engineer", "backend engineer", "full stack engineer", "product engineer"]},
+        {"key": "lane_platform", "label": "Platform / SRE / DevOps", "cv_lane": "PLATFORM", "title_keywords": ["platform engineer", "site reliability", "devops", "infrastructure engineer", "cloud engineer"]},
+        {"key": "lane_solutions", "label": "Solutions / Customer Engineering", "cv_lane": "SOLUTIONS", "title_keywords": ["solutions engineer", "solutions architect", "customer engineer", "integration engineer", "implementation engineer", "sales engineer"]},
+        {"key": "lane_fde", "label": "Forward Deployed / Applied AI", "cv_lane": "FDE", "title_keywords": ["forward deployed", "deployment engineer", "applied ai engineer"]},
+        {"key": "lane_em", "label": "Engineering Management", "cv_lane": "EM", "title_keywords": ["engineering manager", "head of engineering", "technical lead", "director of engineering"]},
+        {"key": "lane_devrel", "label": "Developer Relations", "cv_lane": "DEVREL", "title_keywords": ["developer relations", "developer advocate", "developer experience"]}
+      ],
+      "level_ladder": ["intern", "graduate", "junior", "mid", "senior", "staff", "principal", "head", "director"],
+      "term_aliases": {"k8s": "kubernetes", "postgres": "postgresql", "golang": "go", "restful": "rest"},
+      "keyword_bank": ["python", "typescript", "javascript", "java", "go", "node.js", "react", "sql", "postgresql", "aws", "azure", "gcp", "kubernetes", "docker", "terraform", "ci/cd", "observability", "incident response", "microservices", "distributed systems", "apis", "sdks", "webhooks", "integrations", "llm", "rag", "agents", "security", "architecture", "code review", "mentoring"],
+      "named_term_hints": ["AWS", "GCP", "Azure", "Kubernetes", "Terraform", "Docker", "PostgreSQL", "API", "SDK", "CI/CD", "React", "Python", "TypeScript"],
+      "credential_gates": ["active security clearance", "cloud certification (when stated as mandatory)"],
+      "cv_norms": {"headings": ["Experience", "Skills", "Education"], "pages": "1 to 2", "notes": "Projects or open source section helps early-career candidates."},
+      "channels": ["ats_registry", "linkedin_jobs", "linkedin_alerts_email", "linkedin_posts", "careers_pages", "otta_wttj", "wellfound", "hn_whos_hiring", "builtin", "dice", "remote_boards"],
+      "linkedin": {"experience_levels": ["Mid-Senior level"], "job_types": ["Full-time"], "workplace": ["Remote", "Hybrid", "On-site"], "notes": "Use Under 10 applicants and Past 24 hours. Keep Easy Apply off: Easy-Apply-only roles skew to high-volume applicant pools."},
+      "negative_signal_examples": ["quota-carrying with little technical ownership", "live coding exercise as the only process", "pure on-call operations with no build work"]
+    },
+    {
+      "key": "data_ai",
+      "label": "Data, analytics, machine learning and AI",
+      "lanes": [
+        {"key": "lane_analytics", "label": "Data / Product Analytics", "cv_lane": "DEFAULT", "title_keywords": ["data analyst", "analytics engineer", "business intelligence", "insights analyst"]},
+        {"key": "lane_data_eng", "label": "Data Engineering", "cv_lane": "PLATFORM", "title_keywords": ["data engineer", "data platform"]},
+        {"key": "lane_ml", "label": "Data Science / ML", "cv_lane": "DEFAULT", "title_keywords": ["data scientist", "machine learning engineer", "ml engineer", "research scientist", "ai engineer"]}
+      ],
+      "level_ladder": ["intern", "graduate", "junior", "mid", "senior", "staff", "principal", "head", "director"],
+      "term_aliases": {"ml": "machine learning", "dbt": "dbt"},
+      "keyword_bank": ["sql", "python", "r", "dbt", "airflow", "spark", "snowflake", "bigquery", "tableau", "looker", "power bi", "statistics", "experimentation", "a/b testing", "forecasting", "machine learning", "deep learning", "llm", "evaluation", "mlops", "data modelling", "stakeholders"],
+      "named_term_hints": ["SQL", "Python", "dbt", "Airflow", "Snowflake", "BigQuery", "Tableau", "Looker", "PyTorch", "A/B"],
+      "credential_gates": ["PhD (when stated as mandatory)", "active security clearance"],
+      "cv_norms": {"headings": ["Experience", "Skills", "Education"], "pages": "1 to 2", "notes": "Publications or projects section where relevant."},
+      "channels": ["ats_registry", "linkedin_jobs", "linkedin_alerts_email", "careers_pages", "otta_wttj", "remote_boards"],
+      "linkedin": {"experience_levels": ["Associate", "Mid-Senior level"], "job_types": ["Full-time", "Contract"], "workplace": ["Remote", "Hybrid"], "notes": "Search the exact title variants; 'data scientist' means very different jobs at different companies, so read the JD before carding."},
+      "negative_signal_examples": ["reporting-only role with no analysis ownership"]
+    },
+    {
+      "key": "product_design",
+      "label": "Product management, UX, UI and research",
+      "lanes": [
+        {"key": "lane_pm", "label": "Product Management", "cv_lane": "PRODUCT", "title_keywords": ["product manager", "product owner", "group product manager", "head of product"]},
+        {"key": "lane_design", "label": "Product / UX Design", "cv_lane": "DEFAULT", "title_keywords": ["product designer", "ux designer", "ui designer", "interaction designer", "design lead"]},
+        {"key": "lane_research", "label": "User Research", "cv_lane": "DEFAULT", "title_keywords": ["user researcher", "ux researcher", "research ops"]}
+      ],
+      "level_ladder": ["intern", "associate", "mid", "senior", "lead", "principal", "head", "director"],
+      "term_aliases": {"ux": "user experience", "ui": "user interface"},
+      "keyword_bank": ["roadmap", "discovery", "prioritisation", "okrs", "experimentation", "user research", "usability testing", "figma", "prototyping", "design systems", "accessibility", "stakeholders", "analytics", "go-to-market"],
+      "named_term_hints": ["Figma", "OKR", "A/B", "WCAG", "Jira", "Amplitude", "Mixpanel"],
+      "credential_gates": [],
+      "cv_norms": {"headings": ["Experience", "Skills", "Education"], "pages": "1 to 2", "notes": "Designers: a portfolio link is effectively mandatory; put it in the contact block."},
+      "channels": ["ats_registry", "linkedin_jobs", "linkedin_alerts_email", "careers_pages", "otta_wttj", "dribbble_behance", "remote_boards"],
+      "linkedin": {"experience_levels": ["Mid-Senior level"], "job_types": ["Full-time"], "workplace": ["Hybrid", "Remote"], "notes": "Product titles are inflated and deflated across companies; filter by experience level rather than title words like 'senior'."},
+      "negative_signal_examples": ["project coordination with no product ownership"]
+    },
+    {
+      "key": "marketing_comms",
+      "label": "Marketing, communications, content and PR",
+      "lanes": [
+        {"key": "lane_growth", "label": "Growth / Performance Marketing", "cv_lane": "DEFAULT", "title_keywords": ["growth marketing", "performance marketing", "acquisition", "paid media", "demand generation"]},
+        {"key": "lane_brand", "label": "Brand / Product Marketing", "cv_lane": "DEFAULT", "title_keywords": ["brand manager", "product marketing", "marketing manager"]},
+        {"key": "lane_content", "label": "Content / Comms / PR", "cv_lane": "DEFAULT", "title_keywords": ["content", "communications", "pr manager", "copywriter", "social media", "editor"]}
+      ],
+      "level_ladder": ["intern", "assistant", "executive", "manager", "senior manager", "head", "director", "vp", "cmo"],
+      "term_aliases": {"seo": "search engine optimisation", "ppc": "paid search"},
+      "keyword_bank": ["campaigns", "seo", "ppc", "paid social", "crm", "email marketing", "content strategy", "brand", "positioning", "go-to-market", "analytics", "attribution", "budget", "agencies", "pr", "media relations", "copywriting"],
+      "named_term_hints": ["Google Ads", "Meta Ads", "HubSpot", "Salesforce", "GA4", "SEO", "CRM", "ROAS", "CAC"],
+      "credential_gates": [],
+      "cv_norms": {"headings": ["Experience", "Skills", "Education"], "pages": "1 to 2", "notes": "Outcomes in numbers (pipeline, CAC, reach) matter more than channel lists. Portfolio link for content roles."},
+      "channels": ["linkedin_jobs", "linkedin_alerts_email", "linkedin_posts", "careers_pages", "ats_registry", "indeed", "guardian_jobs", "board_email_alerts"],
+      "linkedin": {"experience_levels": ["Associate", "Mid-Senior level"], "job_types": ["Full-time", "Contract", "Part-time"], "workplace": ["Hybrid", "Remote"], "notes": "Agency-posted roles are common: check whether the employer is named before counting 'direct employer' as a reachability signal."},
+      "negative_signal_examples": ["commission-only", "unpaid trial project"]
+    },
+    {
+      "key": "sales_bd",
+      "label": "Sales, business development and partnerships",
+      "lanes": [
+        {"key": "lane_ae", "label": "Account Executive / Closing", "cv_lane": "DEFAULT", "title_keywords": ["account executive", "sales manager", "enterprise sales"]},
+        {"key": "lane_sdr", "label": "SDR / BDR", "cv_lane": "DEFAULT", "title_keywords": ["sales development", "business development representative"]},
+        {"key": "lane_partnerships", "label": "Partnerships / Alliances", "cv_lane": "DEFAULT", "title_keywords": ["partnerships", "alliances", "channel manager", "business development manager"]}
+      ],
+      "level_ladder": ["associate", "representative", "executive", "senior", "manager", "head", "director", "vp"],
+      "term_aliases": {"ae": "account executive", "sdr": "sales development representative"},
+      "keyword_bank": ["quota", "pipeline", "closing", "prospecting", "negotiation", "crm", "salesforce", "forecasting", "enterprise", "smb", "saas", "partnerships", "account management", "meddic"],
+      "named_term_hints": ["Salesforce", "HubSpot", "ARR", "ACV", "quota", "MEDDIC"],
+      "credential_gates": ["driving licence (field sales)"],
+      "cv_norms": {"headings": ["Experience", "Skills", "Education"], "pages": "1 to 2", "notes": "Quota attainment per year is the headline evidence; only state figures the user confirms."},
+      "channels": ["linkedin_jobs", "linkedin_alerts_email", "linkedin_posts", "careers_pages", "ats_registry", "indeed", "recruiters"],
+      "linkedin": {"experience_levels": ["Associate", "Mid-Senior level"], "job_types": ["Full-time"], "workplace": ["Hybrid", "On-site", "Remote"], "notes": "Use the salary filter where LinkedIn shows it in your region: OTE ranges vary widely."},
+      "negative_signal_examples": ["commission-only", "door-to-door"]
+    },
+    {
+      "key": "customer_support",
+      "label": "Customer success, account management and support",
+      "lanes": [
+        {"key": "lane_cs", "label": "Customer Success", "cv_lane": "DEFAULT", "title_keywords": ["customer success", "client success", "onboarding manager"]},
+        {"key": "lane_am", "label": "Account Management", "cv_lane": "DEFAULT", "title_keywords": ["account manager", "client manager", "relationship manager"]},
+        {"key": "lane_support", "label": "Support / Operations", "cv_lane": "DEFAULT", "title_keywords": ["support specialist", "customer support", "support manager", "technical support"]}
+      ],
+      "level_ladder": ["associate", "specialist", "senior", "lead", "manager", "head", "director"],
+      "term_aliases": {"csm": "customer success manager"},
+      "keyword_bank": ["retention", "churn", "renewals", "expansion", "nps", "csat", "onboarding", "zendesk", "intercom", "salesforce", "escalations", "sla", "playbooks"],
+      "named_term_hints": ["Zendesk", "Intercom", "Gainsight", "NPS", "CSAT", "SLA"],
+      "credential_gates": [],
+      "cv_norms": {"headings": ["Experience", "Skills", "Education"], "pages": "1 to 2", "notes": ""},
+      "channels": ["linkedin_jobs", "linkedin_alerts_email", "careers_pages", "ats_registry", "indeed", "remote_boards"],
+      "linkedin": {"experience_levels": ["Associate", "Mid-Senior level"], "job_types": ["Full-time"], "workplace": ["Remote", "Hybrid"], "notes": ""},
+      "negative_signal_examples": ["night shifts only"]
+    },
+    {
+      "key": "finance_accounting",
+      "label": "Finance, accounting, audit and banking",
+      "lanes": [
+        {"key": "lane_fpa", "label": "FP&A / Finance Business Partnering", "cv_lane": "DEFAULT", "title_keywords": ["fp&a", "financial analyst", "finance business partner", "finance manager"]},
+        {"key": "lane_accounting", "label": "Accounting / Controllership", "cv_lane": "DEFAULT", "title_keywords": ["accountant", "financial controller", "management accountant", "accounts payable", "accounts receivable"]},
+        {"key": "lane_audit_risk", "label": "Audit / Risk / Compliance", "cv_lane": "DEFAULT", "title_keywords": ["auditor", "risk analyst", "compliance", "internal audit"]}
+      ],
+      "level_ladder": ["trainee", "assistant", "analyst", "senior", "manager", "senior manager", "head", "director", "cfo"],
+      "term_aliases": {"fp&a": "financial planning and analysis", "aca": "chartered accountant"},
+      "keyword_bank": ["month-end", "consolidation", "budgeting", "forecasting", "ifrs", "gaap", "audit", "reconciliations", "excel", "erp", "sap", "netsuite", "variance analysis", "financial modelling", "regulatory reporting", "aml", "kyc"],
+      "named_term_hints": ["IFRS", "GAAP", "SAP", "NetSuite", "Excel", "ACA", "ACCA", "CIMA", "CPA", "CFA"],
+      "credential_gates": ["ACA / ACCA / CIMA / CPA qualified (when mandatory)", "part-qualified status", "regulatory approval (e.g. FCA SMCR certified function)"],
+      "cv_norms": {"headings": ["Experience", "Qualifications", "Skills", "Education"], "pages": "2", "notes": "Professional qualifications get their own section with status and year."},
+      "channels": ["linkedin_jobs", "linkedin_alerts_email", "careers_pages", "ats_registry", "efinancialcareers", "indeed", "recruiters"],
+      "linkedin": {"experience_levels": ["Associate", "Mid-Senior level"], "job_types": ["Full-time", "Contract", "Temporary"], "workplace": ["Hybrid", "On-site"], "notes": "Interim and temp contracts are common in accounting: include Temporary and Contract if the user takes them."},
+      "negative_signal_examples": []
+    },
+    {
+      "key": "legal",
+      "label": "Law, legal operations and compliance",
+      "lanes": [
+        {"key": "lane_inhouse", "label": "In-house Counsel", "cv_lane": "DEFAULT", "title_keywords": ["legal counsel", "in-house lawyer", "general counsel", "commercial lawyer"]},
+        {"key": "lane_private_practice", "label": "Private Practice", "cv_lane": "DEFAULT", "title_keywords": ["associate solicitor", "associate", "senior associate", "attorney"]},
+        {"key": "lane_legal_ops", "label": "Paralegal / Legal Ops", "cv_lane": "DEFAULT", "title_keywords": ["paralegal", "legal operations", "contracts manager", "legal assistant"]}
+      ],
+      "level_ladder": ["paralegal", "trainee", "nq", "associate", "senior associate", "counsel", "senior counsel", "partner", "general counsel"],
+      "term_aliases": {"nq": "newly qualified", "pqe": "post qualification experience"},
+      "keyword_bank": ["commercial contracts", "litigation", "employment law", "data protection", "gdpr", "corporate", "m&a", "regulatory", "negotiation", "drafting", "due diligence", "compliance"],
+      "named_term_hints": ["GDPR", "M&A", "PQE", "SRA", "contracts"],
+      "credential_gates": ["practising certificate / bar admission in the right jurisdiction", "years PQE stated as a hard minimum (soft signal only)"],
+      "cv_norms": {"headings": ["Experience", "Qualifications and admissions", "Education"], "pages": "2", "notes": "Admission jurisdiction and year are expected near the top."},
+      "channels": ["linkedin_jobs", "linkedin_alerts_email", "careers_pages", "legal_boards", "recruiters", "indeed"],
+      "linkedin": {"experience_levels": ["Associate", "Mid-Senior level"], "job_types": ["Full-time", "Contract"], "workplace": ["Hybrid", "On-site"], "notes": "Many legal roles go through specialist recruiters; enable the recruiters channel."},
+      "negative_signal_examples": []
+    },
+    {
+      "key": "healthcare_clinical",
+      "label": "Healthcare and clinical roles (nursing, allied health, medicine, care)",
+      "lanes": [
+        {"key": "lane_nursing", "label": "Nursing", "cv_lane": "DEFAULT", "title_keywords": ["staff nurse", "registered nurse", "charge nurse", "nurse practitioner", "ward sister", "clinical nurse"]},
+        {"key": "lane_ahp", "label": "Allied Health", "cv_lane": "DEFAULT", "title_keywords": ["physiotherapist", "occupational therapist", "radiographer", "dietitian", "paramedic", "pharmacist"]},
+        {"key": "lane_care", "label": "Care / Support", "cv_lane": "DEFAULT", "title_keywords": ["healthcare assistant", "care assistant", "support worker", "senior carer"]}
+      ],
+      "level_ladder": ["band 2", "band 3", "band 4", "band 5", "band 6", "band 7", "band 8a", "band 8b", "band 8c"],
+      "term_aliases": {"rgn": "registered nurse", "hca": "healthcare assistant", "ot": "occupational therapist"},
+      "keyword_bank": ["patient care", "medication administration", "iv therapy", "triage", "care planning", "safeguarding", "infection control", "clinical audit", "mentoring", "acute", "community", "theatres", "icu", "a&e", "mental health"],
+      "named_term_hints": ["NMC", "HCPC", "GMC", "ICU", "A&E", "IV", "safeguarding"],
+      "credential_gates": ["active professional registration (NMC PIN, HCPC, GMC or the user's country's equivalent)", "right specialism or ward experience stated as essential", "enhanced DBS or local background check", "driving licence (community roles)"],
+      "cv_norms": {"headings": ["Professional registration", "Clinical experience", "Education and training", "Skills"], "pages": "2", "notes": "Registration body and number near the top; mandatory training and placements listed. Public health services often want a supporting statement against the person specification instead of a cover letter."},
+      "channels": ["nhs_jobs", "trac_jobs", "linkedin_jobs", "indeed", "careers_pages", "board_email_alerts", "agencies"],
+      "linkedin": {"experience_levels": ["Entry level", "Associate", "Mid-Senior level"], "job_types": ["Full-time", "Part-time", "Temporary"], "workplace": ["On-site"], "notes": "LinkedIn is a secondary channel here: most public-sector clinical roles are on the health service's own board. Use a tight distance radius around home."},
+      "negative_signal_examples": ["night shifts only", "requires relocation outside commuting distance"]
+    },
+    {
+      "key": "education",
+      "label": "Teaching, education and training",
+      "lanes": [
+        {"key": "lane_teacher", "label": "Classroom Teaching", "cv_lane": "DEFAULT", "title_keywords": ["teacher", "lecturer", "tutor", "head of department"]},
+        {"key": "lane_leadership", "label": "School Leadership", "cv_lane": "DEFAULT", "title_keywords": ["assistant headteacher", "deputy headteacher", "headteacher", "principal"]},
+        {"key": "lane_l_and_d", "label": "Learning and Development", "cv_lane": "DEFAULT", "title_keywords": ["learning and development", "instructional designer", "trainer", "curriculum"]}
+      ],
+      "level_ladder": ["teaching assistant", "trainee", "ect", "teacher", "head of department", "assistant head", "deputy head", "headteacher"],
+      "term_aliases": {"nqt": "early career teacher", "ect": "early career teacher"},
+      "keyword_bank": ["curriculum", "lesson planning", "assessment", "differentiation", "safeguarding", "send", "pastoral", "behaviour management", "ks3", "ks4", "gcse", "a level", "ofsted", "instructional design", "lms"],
+      "named_term_hints": ["QTS", "PGCE", "GCSE", "SEND", "KS3", "KS4", "Ofsted"],
+      "credential_gates": ["teaching qualification or licence for the jurisdiction (e.g. QTS)", "enhanced background check", "subject specialism stated as essential"],
+      "cv_norms": {"headings": ["Teaching experience", "Qualifications", "Education", "Skills"], "pages": "2", "notes": "Many schools use their own application form, not a CV: these are usually account walls or form-only."},
+      "channels": ["tes", "education_boards", "linkedin_jobs", "careers_pages", "indeed", "board_email_alerts"],
+      "linkedin": {"experience_levels": ["Entry level", "Associate", "Mid-Senior level"], "job_types": ["Full-time", "Part-time", "Contract"], "workplace": ["On-site"], "notes": "School hiring follows the academic calendar; widen Date posted to Past week in quiet months."},
+      "negative_signal_examples": []
+    },
+    {
+      "key": "operations_supply_chain",
+      "label": "Operations, logistics, procurement and supply chain",
+      "lanes": [
+        {"key": "lane_ops", "label": "Operations Management", "cv_lane": "DEFAULT", "title_keywords": ["operations manager", "operations lead", "business operations", "chief of staff"]},
+        {"key": "lane_supply", "label": "Supply Chain / Logistics", "cv_lane": "DEFAULT", "title_keywords": ["supply chain", "logistics", "warehouse manager", "planner", "inventory"]},
+        {"key": "lane_procurement", "label": "Procurement", "cv_lane": "DEFAULT", "title_keywords": ["procurement", "buyer", "category manager", "sourcing manager"]}
+      ],
+      "level_ladder": ["coordinator", "analyst", "specialist", "manager", "senior manager", "head", "director"],
+      "term_aliases": {"s&op": "sales and operations planning"},
+      "keyword_bank": ["process improvement", "lean", "six sigma", "kpis", "budget", "vendor management", "procurement", "inventory", "forecasting", "erp", "sap", "logistics", "health and safety", "stakeholders"],
+      "named_term_hints": ["SAP", "ERP", "Lean", "Six Sigma", "KPI", "CIPS"],
+      "credential_gates": ["CIPS or equivalent (when mandatory)", "driving licence / forklift licence"],
+      "cv_norms": {"headings": ["Experience", "Skills", "Education"], "pages": "2", "notes": ""},
+      "channels": ["linkedin_jobs", "linkedin_alerts_email", "careers_pages", "ats_registry", "indeed", "recruiters"],
+      "linkedin": {"experience_levels": ["Mid-Senior level"], "job_types": ["Full-time", "Contract"], "workplace": ["On-site", "Hybrid"], "notes": ""},
+      "negative_signal_examples": []
+    },
+    {
+      "key": "hr_people",
+      "label": "HR, people and talent",
+      "lanes": [
+        {"key": "lane_hrbp", "label": "HR Business Partner / Generalist", "cv_lane": "DEFAULT", "title_keywords": ["hr business partner", "people partner", "hr manager", "hr generalist"]},
+        {"key": "lane_talent", "label": "Talent Acquisition", "cv_lane": "DEFAULT", "title_keywords": ["talent acquisition", "recruiter", "talent partner", "recruitment manager"]},
+        {"key": "lane_people_ops", "label": "People Ops / Reward", "cv_lane": "DEFAULT", "title_keywords": ["people operations", "reward", "compensation", "hr operations"]}
+      ],
+      "level_ladder": ["coordinator", "advisor", "partner", "senior partner", "manager", "head", "director", "chro"],
+      "term_aliases": {"ta": "talent acquisition", "hrbp": "hr business partner"},
+      "keyword_bank": ["employee relations", "employment law", "performance management", "talent acquisition", "onboarding", "engagement", "reward", "hris", "workday", "dei", "policies", "change management"],
+      "named_term_hints": ["CIPD", "Workday", "HiBob", "ATS", "ER"],
+      "credential_gates": ["CIPD level (when mandatory)"],
+      "cv_norms": {"headings": ["Experience", "Qualifications", "Skills", "Education"], "pages": "2", "notes": ""},
+      "channels": ["linkedin_jobs", "linkedin_alerts_email", "linkedin_posts", "careers_pages", "ats_registry", "indeed"],
+      "linkedin": {"experience_levels": ["Associate", "Mid-Senior level"], "job_types": ["Full-time", "Contract"], "workplace": ["Hybrid", "Remote"], "notes": ""},
+      "negative_signal_examples": []
+    },
+    {
+      "key": "creative_media",
+      "label": "Creative, media, journalism and arts",
+      "lanes": [
+        {"key": "lane_design", "label": "Graphic / Visual Design", "cv_lane": "DEFAULT", "title_keywords": ["graphic designer", "visual designer", "art director", "motion designer"]},
+        {"key": "lane_editorial", "label": "Editorial / Journalism", "cv_lane": "DEFAULT", "title_keywords": ["journalist", "reporter", "editor", "producer", "writer"]},
+        {"key": "lane_production", "label": "Video / Audio / Production", "cv_lane": "DEFAULT", "title_keywords": ["video editor", "videographer", "production assistant", "sound"]}
+      ],
+      "level_ladder": ["assistant", "junior", "mid", "senior", "lead", "head", "director"],
+      "term_aliases": {},
+      "keyword_bank": ["portfolio", "adobe creative suite", "photoshop", "illustrator", "after effects", "premiere", "storytelling", "editing", "deadlines", "brand guidelines", "social content", "cms"],
+      "named_term_hints": ["Adobe", "Photoshop", "Illustrator", "After Effects", "Premiere", "Figma", "CMS"],
+      "credential_gates": [],
+      "cv_norms": {"headings": ["Experience", "Selected work", "Skills", "Education"], "pages": "1 to 2", "notes": "Portfolio link is mandatory; credits list for production roles."},
+      "channels": ["linkedin_jobs", "linkedin_posts", "dribbble_behance", "guardian_jobs", "media_boards", "careers_pages", "freelance_platforms"],
+      "linkedin": {"experience_levels": ["Entry level", "Associate", "Mid-Senior level"], "job_types": ["Full-time", "Contract", "Part-time"], "workplace": ["Hybrid", "Remote", "On-site"], "notes": "Posts surface freelance briefs that never become listings: keep LinkedIn posts on."},
+      "negative_signal_examples": ["unpaid trial work", "spec work"]
+    },
+    {
+      "key": "public_nonprofit",
+      "label": "Public sector, government, charity and non-profit",
+      "lanes": [
+        {"key": "lane_policy", "label": "Policy / Programmes", "cv_lane": "DEFAULT", "title_keywords": ["policy", "programme manager", "project officer", "advisor"]},
+        {"key": "lane_fundraising", "label": "Fundraising / Partnerships", "cv_lane": "DEFAULT", "title_keywords": ["fundraising", "grants", "partnerships manager", "development officer"]},
+        {"key": "lane_delivery", "label": "Service Delivery", "cv_lane": "DEFAULT", "title_keywords": ["service manager", "caseworker", "coordinator", "community"]}
+      ],
+      "level_ladder": ["officer", "senior officer", "manager", "senior manager", "head", "director"],
+      "term_aliases": {},
+      "keyword_bank": ["policy", "stakeholders", "grant", "fundraising", "programme management", "monitoring and evaluation", "safeguarding", "budget", "partnerships", "impact", "reporting", "procurement"],
+      "named_term_hints": ["M&E", "grant", "trustees", "Civil Service", "safeguarding"],
+      "credential_gates": ["nationality or residency requirement for government roles", "security vetting level"],
+      "cv_norms": {"headings": ["Experience", "Skills", "Education"], "pages": "2", "notes": "Government applications are often competency or behaviour statements against stated criteria, not a CV: usually account walls on the government portal."},
+      "channels": ["government_jobs", "charity_boards", "linkedin_jobs", "guardian_jobs", "careers_pages", "board_email_alerts"],
+      "linkedin": {"experience_levels": ["Associate", "Mid-Senior level"], "job_types": ["Full-time", "Part-time", "Contract"], "workplace": ["Hybrid", "On-site"], "notes": "LinkedIn is secondary; most of these roles live on the government or charity boards."},
+      "negative_signal_examples": []
+    },
+    {
+      "key": "engineering_construction",
+      "label": "Engineering (civil, mechanical, electrical), construction and skilled trades",
+      "lanes": [
+        {"key": "lane_design_eng", "label": "Design / Project Engineering", "cv_lane": "DEFAULT", "title_keywords": ["civil engineer", "structural engineer", "mechanical engineer", "electrical engineer", "project engineer"]},
+        {"key": "lane_site", "label": "Site / Construction Management", "cv_lane": "DEFAULT", "title_keywords": ["site manager", "construction manager", "quantity surveyor", "project manager"]},
+        {"key": "lane_trades", "label": "Skilled Trades / Technicians", "cv_lane": "DEFAULT", "title_keywords": ["electrician", "technician", "plumber", "maintenance engineer", "fitter"]}
+      ],
+      "level_ladder": ["apprentice", "graduate", "engineer", "senior engineer", "principal", "associate", "director"],
+      "term_aliases": {"qs": "quantity surveyor"},
+      "keyword_bank": ["autocad", "revit", "bim", "health and safety", "cdm", "design calculations", "site supervision", "commissioning", "project delivery", "contracts", "nec", "budget", "subcontractors"],
+      "named_term_hints": ["AutoCAD", "Revit", "BIM", "CSCS", "SMSSTS", "NEC", "IEng", "CEng"],
+      "credential_gates": ["chartership or licence (CEng, PE) when mandatory", "site safety card (e.g. CSCS, SMSSTS)", "trade certification", "driving licence"],
+      "cv_norms": {"headings": ["Experience", "Projects", "Qualifications and certifications", "Education"], "pages": "2", "notes": "List key projects with value and role."},
+      "channels": ["linkedin_jobs", "careers_pages", "indeed", "engineering_boards", "recruiters", "board_email_alerts"],
+      "linkedin": {"experience_levels": ["Associate", "Mid-Senior level"], "job_types": ["Full-time", "Contract"], "workplace": ["On-site"], "notes": "Use a distance radius: site roles are location-bound."},
+      "negative_signal_examples": []
+    },
+    {
+      "key": "hospitality_retail",
+      "label": "Hospitality, retail and frontline services",
+      "lanes": [
+        {"key": "lane_management", "label": "Store / Venue Management", "cv_lane": "DEFAULT", "title_keywords": ["store manager", "restaurant manager", "general manager", "assistant manager"]},
+        {"key": "lane_frontline", "label": "Frontline", "cv_lane": "DEFAULT", "title_keywords": ["sales assistant", "barista", "receptionist", "chef", "waiter"]}
+      ],
+      "level_ladder": ["team member", "supervisor", "assistant manager", "manager", "general manager", "area manager"],
+      "term_aliases": {},
+      "keyword_bank": ["customer service", "rota", "stock", "visual merchandising", "food safety", "cash handling", "team leadership", "sales targets", "health and safety"],
+      "named_term_hints": ["EPOS", "food hygiene", "P&L", "KPI"],
+      "credential_gates": ["food hygiene certificate", "personal licence (alcohol)", "right to work evidence"],
+      "cv_norms": {"headings": ["Experience", "Skills", "Education"], "pages": "1", "notes": "Many employers apply through quick forms or in-person; Easy Apply is reasonable here if the user turns it on."},
+      "channels": ["indeed", "linkedin_jobs", "careers_pages", "hospitality_boards", "board_email_alerts"],
+      "linkedin": {"experience_levels": ["Entry level", "Associate"], "job_types": ["Full-time", "Part-time", "Temporary"], "workplace": ["On-site"], "notes": "Easy Apply can be worth turning on in this field; set apply.allow_easy_apply if the user agrees."},
+      "negative_signal_examples": []
+    },
+    {
+      "key": "research_academia",
+      "label": "Research and academia",
+      "lanes": [
+        {"key": "lane_postdoc", "label": "Postdoc / Research Fellow", "cv_lane": "DEFAULT", "title_keywords": ["postdoctoral", "research fellow", "research associate", "research assistant"]},
+        {"key": "lane_faculty", "label": "Faculty / Lecturer", "cv_lane": "DEFAULT", "title_keywords": ["lecturer", "assistant professor", "associate professor", "professor"]}
+      ],
+      "level_ladder": ["research assistant", "research associate", "postdoc", "fellow", "lecturer", "senior lecturer", "associate professor", "professor"],
+      "term_aliases": {},
+      "keyword_bank": ["publications", "grant writing", "teaching", "supervision", "methodology", "peer review", "conference", "research impact", "fieldwork", "statistics"],
+      "named_term_hints": ["PhD", "REF", "ERC", "NIH", "UKRI"],
+      "credential_gates": ["PhD awarded or submitted by start date", "visa sponsorship availability"],
+      "cv_norms": {"headings": ["Education", "Appointments", "Publications", "Grants and awards", "Teaching", "Service"], "pages": "no limit (academic CV)", "notes": "Academic CVs are long and chronological by section; the 1 to 2 page limit does not apply. Set cv_rules.max_words high."},
+      "channels": ["academic_boards", "careers_pages", "linkedin_jobs", "board_email_alerts"],
+      "linkedin": {"experience_levels": ["Associate", "Mid-Senior level"], "job_types": ["Full-time", "Contract"], "workplace": ["On-site", "Hybrid"], "notes": "LinkedIn carries few academic posts; rely on the academic boards."},
+      "negative_signal_examples": []
+    },
+    {
+      "key": "general",
+      "label": "Anything else, or a career change",
+      "lanes": [
+        {"key": "lane_primary", "label": "Primary target", "cv_lane": "DEFAULT", "title_keywords": []},
+        {"key": "lane_secondary", "label": "Secondary target", "cv_lane": "DEFAULT", "title_keywords": []}
+      ],
+      "level_ladder": ["entry", "junior", "mid", "senior", "lead", "manager", "head", "director"],
+      "term_aliases": {},
+      "keyword_bank": [],
+      "named_term_hints": [],
+      "credential_gates": [],
+      "cv_norms": {"headings": ["Experience", "Skills", "Education"], "pages": "1 to 2", "notes": "Career changers: lead with transferable evidence that maps to the target role's essential requirements."},
+      "channels": ["linkedin_jobs", "linkedin_alerts_email", "careers_pages", "indeed", "board_email_alerts"],
+      "linkedin": {"experience_levels": [], "job_types": ["Full-time"], "workplace": [], "notes": "Ask the user rather than guessing."},
+      "negative_signal_examples": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "cueversa",
+  "description": "Cueversa: an AI job-search pipeline for any field, on your own Notion, Drive, Gmail and Supabase.",
+  "owner": { "name": "Cueversa" },
+  "plugins": [
+    {
+      "name": "cueversa",
+      "source": "./plugins/cueversa",
+      "description": "Source, gate, tailor, apply and track jobs in any field, across the channels you choose."
+    }
+  ]
+}

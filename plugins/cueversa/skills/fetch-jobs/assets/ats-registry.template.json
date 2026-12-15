@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "_note": "ats-registry.json: boards Cueversa scans directly. Grows every run. See references/ats-registry.md.",
+  "environment": {
+    "scripted_http_to_ats_hosts": "usually blocked from the cloud sandbox; use WebFetch with the extraction contract",
+    "extraction_contract": "TOTAL_IN_FEED=<n> / job_id|title|location|published|updated_at|url / LINES_EMITTED=<n>"
+  },
+  "providers": {
+    "greenhouse": { "list": "https://boards-api.greenhouse.io/v1/boards/{token}/jobs", "detail": "https://boards-api.greenhouse.io/v1/boards/{token}/jobs/{id}", "publication_field": "first_published", "two_stage": true, "pageable": "partition by /departments or /offices" },
+    "lever": { "list": "https://api.lever.co/v0/postings/{token}?mode=json&limit=50&skip={skip}", "publication_field": "createdAt", "pageable": true },
+    "ashby": { "list": "https://api.ashbyhq.com/posting-api/job-board/{token}?includeCompensation=true", "publication_field": "publishedAt", "pageable": false },
+    "workable": { "list": "https://apply.workable.com/api/v1/widget/accounts/{token}", "publication_field": "published_on", "pageable": false },
+    "smartrecruiters": { "list": "https://api.smartrecruiters.com/v1/companies/{token}/postings", "publication_field": null, "pageable": true },
+    "teamtailor": { "list": "careers page", "publication_field": null, "pageable": false }
+  },
+  "boards": [
+    { "_example": true, "employer": "Example Co", "provider": "greenhouse", "token": "exampleco", "priority": "high", "lanes": [], "last_scan": null, "last_coverage": null, "full_feed": null, "last_failure": null }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "_note": "answer_bank.json: the single source of truth for every application-form answer. Lives in the Cueversa Drive folder beside the config. The apply worker fills fields only from here, the pack, the JD or the card. A required field with no answer here is a blocker: the question is recorded verbatim on the card and in 'unanswered', and never guessed.",
+  "identity": {
+    "full_name": null,
+    "preferred_name": null,
+    "application_email": null,
+    "application_email_note": "The address on every application form. Hiring teams reply here, so this inbox carries the decisions.",
+    "alerts_email": null,
+    "alerts_email_note": "Where job-board alerts land, if different. Never put this on a form.",
+    "do_not_use_emails": [],
+    "phone_country_code": null,
+    "phone": null,
+    "city": null,
+    "postcode": null,
+    "address_line_1": null,
+    "country": null,
+    "linkedin_url": null,
+    "github_url": null,
+    "portfolio_url": null
+  },
+  "work_authorization": {
+    "authorised_in_country": null,
+    "requires_sponsorship_now": null,
+    "requires_sponsorship_future": null,
+    "is_citizen": null,
+    "status_type": null,
+    "visa_category": null,
+    "visa_expiry": null,
+    "nationality": null,
+    "authorised_elsewhere": [],
+    "_note": "Answer every right-to-work and sponsorship question consistently from these fields. Never guess a legal declaration."
+  },
+  "availability": {
+    "notice_period": null,
+    "earliest_start": null
+  },
+  "compensation": {
+    "currency": null,
+    "salary_expectation_text": null,
+    "salary_expectation_text_note": "What goes in an expected-salary field. A range, not a single number.",
+    "contract_day_rate_text": null,
+    "salary_history_policy": "decline_where_optional"
+  },
+  "preferences": {
+    "remote_ok": null,
+    "willing_to_relocate": null,
+    "willing_to_travel": null,
+    "on_site_days_acceptable": null
+  },
+  "fact_bank": {
+    "_note": "Honest figures that screening questions ask for. Never stretch one into another. Add field-specific ones (years post-registration, years PQE, teaching years, quota attainment by year).",
+    "years_professional_experience": null,
+    "years_in_field": null,
+    "years_people_management": null,
+    "team_size_managed": null,
+    "day_rate_contract": null
+  },
+  "skill_screeners": {
+    "_note": "Yes / No / Some for each skill, tool, system, language or method a form or hard gate (b) might ask about, in the user's field. 'No' items are also copied into cv_rules.json not_held so they never appear on a CV.",
+    "example: Excel": "Yes",
+    "example: Salesforce": "Some",
+    "example: Mandarin": "No"
+  },
+  "credentials": [
+    {
+      "name": "example: NMC registration",
+      "issuer": "example: Nursing and Midwifery Council",
+      "number": null,
+      "status": "active",
+      "expiry": null,
+      "_note": "Licences, registrations, certifications, chartered status, background checks, driving licence. Hard gate (f) uses names and status; the number goes on forms only when a form asks."
+    }
+  ],
+  "education": [
+    {
+      "degree": null,
+      "institution": null,
+      "year": null
+    }
+  ],
+  "motivation_bank": {
+    "why_company_rules": "Generated per application from real research on the company (product, customers, recent news), tied to evidence the user actually has. Never generic mission praise. Never reused between companies.",
+    "themes": [
+      "example: building developer-facing APIs other engineers depend on"
+    ]
+  },
+  "answer_selection_rules": {
+    "cover_letter": {
+      "policy": "only_when_required",
+      "_policy_options": "never | only_when_required | always",
+      "rules": "When a form requires one: short, grounded in the master CV and evidence bank, one paragraph on why this company from real research, no invented motivations or relationships. A required cover letter is never a reason to skip a role."
+    },
+    "free_text_hard_stop": "Required free text that needs a named person, a personal episode the user has not recounted, or a feeling they have not expressed is a hard stop: quote it on the card."
+  },
+  "platform_decisions": {
+    "linkedin_easy_apply_email": null,
+    "_note": "Standing choices for platforms that constrain a field. Every use is disclosed in the card Notes."
+  },
+  "optional_questions": {
+    "demographics_policy": "most_privacy_preserving",
+    "demographics_policy_note": "Decline to self-identify, or 'prefer not to say', on optional demographic, veteran and disability questions unless the user has said otherwise.",
+    "marketing_opt_in": false,
+    "how_did_you_hear": null,
+    "references_policy": "available_on_request"
+  },
+  "unanswered": [],
+  "unanswered_note": "Questions seen on forms with no answer above: {question, seen_on, seen_date, blocked_submission}. Reported every run until the user answers once."
+}

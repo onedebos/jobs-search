@@ -1,0 +1,42 @@
+{
+  "_note": "cv_rules.json: candidate- and field-specific rules for scripts/cv_quality.py. Written by cueversa:setup from the user's answers and their field pack. Every entry is something the user confirmed.",
+  "spelling_locale": "en-GB",
+  "summary_words": [
+    50,
+    65
+  ],
+  "max_words": 1100,
+  "extra_banned_phrases": [],
+  "barred_claims": [
+    {
+      "_example": true,
+      "pattern": "10\\s*m\\+\\s*users",
+      "label": "example: an overstated reach figure the user retracted"
+    }
+  ],
+  "not_held": [
+    "example: a skill or tool the user answered No to"
+  ],
+  "unverified": [],
+  "lane_only_ids": {
+    "_example_FDE": [
+      "exp-1-b20"
+    ]
+  },
+  "lane_only_patterns": {},
+  "required_headings": [
+    "experience",
+    "skills",
+    "education"
+  ],
+  "_required_headings_note": "Section kinds (experience, skills, education) match any heading containing those words or their aliases; other entries must appear as heading text, e.g. 'professional registration'. Academic CVs might use ['education','appointments','publications'].",
+  "section_aliases": {},
+  "summary_required": true,
+  "keyword_bank": [
+    "example: from the field pack, e.g. 'iv therapy', 'safeguarding'"
+  ],
+  "named_term_hints": [
+    "example: NMC",
+    "example: Salesforce"
+  ]
+}

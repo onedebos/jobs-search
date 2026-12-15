@@ -1,0 +1,262 @@
+{
+  "version": 3,
+  "_note": "cueversa.config.json. Written by cueversa:setup, stored in the Cueversa Drive root and resolved by exact title (newest, never 'superseded'). Values starting 'example:' are placeholders that setup replaces with the user's own.",
+  "identity": {
+    "notion": {
+      "workspace_name": null,
+      "job_board": {
+        "database_id": null,
+        "data_source_id": null,
+        "board_name": "Job Pipeline",
+        "url": null
+      },
+      "views": {
+        "unevaluated_backlog": null,
+        "ready_to_apply": null,
+        "active_and_applied": null,
+        "sync": null,
+        "_note": "view:// URLs of the saved views setup creates. Skills read the board through these in view mode."
+      },
+      "property_map": {
+        "_note": "Board property names when they differ from the 2.x defaults. Setup fills this when it adopts an existing board.",
+        "Skills": "Skills",
+        "Contract Terms": "Contract Terms",
+        "Industry": "Industry"
+      }
+    },
+    "drive": {
+      "root_folder_id": null,
+      "cv_folder_id": null,
+      "packs_folder_id": null,
+      "_note": "Folder ids are stable. Files inside are always resolved by exact title, newest, never by a stored file id."
+    },
+    "supabase": {
+      "project_id": null,
+      "project_name": null,
+      "schema_version": 2,
+      "_note": "null means Supabase is not connected and dedupe falls back to the Notion board."
+    },
+    "gmail": {
+      "connected_account": null,
+      "_note": "The address the Gmail connector is signed in as. Compared with answer_bank.identity.application_email to decide how replies are swept."
+    },
+    "chrome": {
+      "available_at_setup": false
+    }
+  },
+  "connectors_checked": {
+    "notion": null,
+    "google_drive": null,
+    "gmail": null,
+    "supabase": null,
+    "claude_in_chrome": null,
+    "checked_on": null
+  },
+  "profile": {
+    "field_packs": [
+      "example: healthcare_clinical"
+    ],
+    "_field_packs_note": "Keys from field-packs.json chosen in setup. They only seed suggestions; everything below is what the user confirmed.",
+    "industries": [
+      "example: hospitals and health care"
+    ],
+    "primary_identity": "example: Band 6 Staff Nurse, Acute Medicine",
+    "identity_keywords": [
+      "example: acute"
+    ],
+    "level_sweet_spot": "example: band 6",
+    "level_ladder": [
+      "example: band 5",
+      "band 6",
+      "band 7"
+    ],
+    "term_aliases": {},
+    "direct_channels": [],
+    "skills": [
+      "example: iv therapy",
+      "triage",
+      "care planning"
+    ],
+    "known_gaps": [
+      "example: theatre scrub experience"
+    ],
+    "credentials_held": [
+      "example: NMC registration (active)"
+    ],
+    "_credentials_note": "Licences, registrations and certifications the user holds. Hard gate (f) fires when a JD makes one mandatory that is not listed here. Numbers live in the answer bank, not here.",
+    "comp_floor": 0,
+    "currency": "GBP",
+    "contract_friendly": false,
+    "flight_risk_perm_employers": [],
+    "locations": [
+      "example: London, England, United Kingdom"
+    ],
+    "location_rules": {
+      "home_base": "example: Southwark, London",
+      "country": "example: United Kingdom",
+      "relocation": false,
+      "remote_scope_ok": [
+        "example: UK",
+        "example: United Kingdom",
+        "example: EMEA"
+      ],
+      "accept_terms": [
+        "example: london",
+        "example: united kingdom",
+        "example: uk",
+        "example: england",
+        "example: remote uk"
+      ],
+      "reject_unless_remote_terms": [
+        "example: manchester",
+        "example: edinburgh",
+        "example: glasgow",
+        "example: belfast"
+      ],
+      "reject_terms": [
+        "example: united states",
+        "example: new york",
+        "example: berlin",
+        "example: bangalore"
+      ],
+      "max_onsite_days_home_base": 5,
+      "_note": "Hard gate (a). Hybrid is not remote. A remote role must accept someone working from the user's country. ats_triage.py reads accept/reject terms; the agent applies the full rule on the JD body."
+    },
+    "remote_ok": true,
+    "posted_within_days": 7,
+    "searches": [
+      "example: staff nurse"
+    ],
+    "search_groups": {
+      "_note": "Lane groups searched by OR-query and rotated by the clock so every lane is covered daily. Setup derives these from role_categories.",
+      "G1": [
+        "example: staff nurse",
+        "registered nurse"
+      ]
+    },
+    "role_categories": [
+      {
+        "key": "example: lane_nursing",
+        "label": "example: Nursing",
+        "notion_option": "example: Nursing",
+        "cv_lane": "example: CLINICAL",
+        "title_keywords": [
+          "example: staff nurse",
+          "registered nurse",
+          "charge nurse"
+        ],
+        "priority_bonus": 0.15
+      }
+    ],
+    "evidence_bank": [
+      {
+        "tag": "example: acute-care",
+        "strength": 0.9,
+        "text": "example: four years on an acute medical ward, coordinating shifts of 8"
+      }
+    ],
+    "negative_signals": [
+      "example: night shifts only"
+    ],
+    "hard_title_reject": [],
+    "priority_labels": {
+      "P1": "example: tier 1 target roles with real customer delivery",
+      "P2": "example: tier 2 adjacent roles",
+      "P3": "example: other in-lane roles"
+    }
+  },
+  "contract_lane": {
+    "enabled": false,
+    "day_rate_floor": null,
+    "day_rate_anchor": null,
+    "currency": "GBP",
+    "require_explicit_terms": "example: outside IR35 (UK only; leave null elsewhere)",
+    "_note": "Optional. For UK users taking contracts, roles promote only when the listing states 'Outside IR35' explicitly when require_explicit_terms is set. Elsewhere, set any terms that must be explicit, or leave null."
+  },
+  "channels": [
+    {
+      "id": "example: linkedin_jobs",
+      "label": "LinkedIn Jobs search",
+      "kind": "job_board",
+      "enabled": true,
+      "access": "chrome",
+      "searches": [
+        {
+          "name": "example: nursing fresh",
+          "url": "<copied from LinkedIn after applying filters>",
+          "filters": [
+            "Past 24 hours",
+            "Associate",
+            "Mid-Senior level",
+            "Full-time",
+            "On-site",
+            "Most recent"
+          ]
+        }
+      ],
+      "notion_source": "LinkedIn Jobs",
+      "frequency": "2x_daily",
+      "account_wall": false,
+      "last_success": null,
+      "last_failure": null
+    },
+    {
+      "id": "example: linkedin_alerts_email",
+      "label": "LinkedIn job alert emails",
+      "kind": "email_alerts",
+      "enabled": true,
+      "access": "gmail",
+      "email_senders": [
+        "jobalerts-noreply@linkedin.com"
+      ],
+      "notion_source": "LinkedIn Alerts",
+      "frequency": "2x_daily"
+    },
+    {
+      "id": "example: nhs_jobs",
+      "label": "NHS Jobs",
+      "kind": "job_board",
+      "enabled": true,
+      "access": "webfetch",
+      "searches": [
+        {
+          "name": "example: band 6 nurse near home",
+          "url": "<copied from the site>"
+        }
+      ],
+      "notion_source": "NHS Jobs",
+      "frequency": "2x_daily",
+      "account_wall": true
+    }
+  ],
+  "_channels_note": "Where to look for jobs. See shared/channels.md. LinkedIn is optional, like every other channel. Sources run in this order unless a scheduled task assigns a slice.",
+  "run": {
+    "max_posting_age_days": 7,
+    "jd_reads_per_run": 8,
+    "backlog_arrears_per_run": 5,
+    "boards_per_ats_sweep": 20,
+    "max_post_searches_per_run": 6,
+    "account_wall_email": true,
+    "timezone": "example: Europe/London"
+  },
+  "apply": {
+    "auto_submit": false,
+    "authorized_on": null,
+    "max_cards_per_run": 3,
+    "allow_easy_apply": false,
+    "_note": "auto_submit is set only when the user explicitly authorises the apply worker to click the final submit button. Without it the worker prepares forms and stops at Form Ready.",
+    "email_applications": "draft",
+    "_email_note": "draft: direct email applications are left as Gmail drafts for the user to send. send: the apply worker sends them from the application inbox (only with auto_submit true)."
+  },
+  "thresholds": {
+    "identified": 8.0,
+    "backlog_min": 5.0,
+    "_note": "Sort keys only. The Fit Score never gates promotion; see shared/pipeline-rules.md section 5."
+  },
+  "telemetry": {
+    "enabled": false,
+    "tester": null,
+    "activity_data_source_id": null,
+    "_note": "Optional. When enabled, each run appends one row (event, skill, count, one-line outcome) to the user's own Notion activity log. Never CV text, JD text or personal data."
+  }
+}
