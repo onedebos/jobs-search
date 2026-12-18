@@ -1,9 +1,10 @@
 {
   "name": "cueversa",
   "version": "2.1.0",
-  "description": "Your job search on autopilot, for any field and any role, on your own accounts. Guided setup connects Notion, Google Drive, Gmail, Supabase and Claude in Chrome, picks a field pack (tech, healthcare, education, finance, law, marketing, sales, public sector, trades, academia and more), lets you choose which job channels to watch (LinkedIn, field boards, alerts from any board, recruiters, careers pages, sheets) and suggests LinkedIn filters per target role. Then it sources, dedupes every requisition in Supabase, gates on location, skills and credentials, tailors a CV that can never invent, submits where no account is needed, sweeps replies, and reports daily and weekly.",
+  "description": "Job search on autopilot for any field and role, on your own Notion, Google Drive, Gmail and Supabase. Pick the job boards to watch, get LinkedIn filter suggestions, and let Claude find roles, check them, tailor a CV that never invents anything, apply where no account is needed, and track replies.",
   "author": {
-    "name": "Cueversa"
+    "name": "onedebos",
+    "url": "https://github.com/onedebos"
   },
   "keywords": [
     "job search",
@@ -14,5 +15,7 @@
     "notion",
     "supabase",
     "gmail"
-  ]
+  ],
+  "homepage": "https://github.com/onedebos/jobs-search",
+  "repository": "https://github.com/onedebos/jobs-search"
 }

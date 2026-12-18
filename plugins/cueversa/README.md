@@ -10,19 +10,29 @@ conventions and LinkedIn filters.
 
 ## Install
 
-In Claude Code:
+**In the Claude app (web or desktop)**
+
+1. Open **Plugins** in the sidebar, then **Add** > **Add marketplace**.
+2. Enter `onedebos/jobs-search` (or `https://github.com/onedebos/jobs-search`).
+3. Open the **Cueversa** plugin from that marketplace and add it.
+4. In a new chat, say **"set up Cueversa"**.
+
+**In Claude Code**
 
 ```
-/plugin install cueversa --marketplace <owner>/<repo>
+/plugin marketplace add onedebos/jobs-search
+/plugin install cueversa@cueversa
 ```
 
-or `claude plugin marketplace add <owner>/<repo>` then
-`claude plugin install cueversa@cueversa`. If your Claude app lets you upload plugins, upload the
-`cueversa.plugin` file from the repository's Releases page.
+Then say "set up Cueversa".
 
-Needs: Claude with web search; Notion and Google Drive connected (Gmail,
-Supabase and Claude in Chrome recommended). The CV renderer installs `fpdf2`
-and `python-docx` on first use.
+No download or zip file is needed: Claude reads the plugin straight from this
+repository, and picks up updates from it.
+
+Needs: Notion and Google Drive connected (setup prompts you); Gmail, Supabase
+and Claude in Chrome recommended. On Team and Enterprise plans an owner may need
+to allow adding marketplaces. The CV renderer installs `fpdf2` and
+`python-docx` the first time it runs.
 
 ## Start here
 

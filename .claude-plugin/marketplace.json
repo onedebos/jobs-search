@@ -1,7 +1,10 @@
 {
   "name": "cueversa",
   "description": "Cueversa: an AI job-search pipeline for any field, on your own Notion, Drive, Gmail and Supabase.",
-  "owner": { "name": "Cueversa" },
+  "owner": {
+    "name": "onedebos",
+    "url": "https://github.com/onedebos"
+  },
   "plugins": [
     {
       "name": "cueversa",
