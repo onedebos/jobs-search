@@ -47,6 +47,22 @@ apply to anything. Read `../../shared/pipeline-rules.md` and
      200 words.
    - Gmail unavailable or the email setting off: list the same roles and
      portal URLs in the digest itself and say why no email went.
+6b. **Job alerts arriving?** For each enabled `email_alerts` channel with
+   `alerts_expected_since` set and no `first_alert_seen`: if more than about 30
+   hours have passed, search Gmail once (read-only) for the channel's senders.
+   - Found: say "Your LinkedIn job alerts are arriving." (The digest stays
+     read-only; the next sourcing run records `first_alert_seen`.)
+   - Not found: one plain paragraph near the top of the digest: "Your job alerts
+     haven't arrived yet." Then the likely causes, in order: Gmail is connected
+     to a different address from the one LinkedIn emails (name both addresses
+     if known); the alerts were set to the LinkedIn app notifications only, not
+     email; LinkedIn's emails are going to another folder or tab (search there
+     too before saying this); or no new matching jobs were posted. End with the
+     one thing to try, and that "set up Cueversa" can fix it with them.
+   - Gmail not connected at all: say alerts can't be read until Gmail is
+     connected.
+   Keep repeating this note daily until alerts arrive or the user turns the
+   channel off.
 7. **Write the digest.** Headline with today's applied count (a plain zero is a
    valid result; say why if the cards show it, such as an empty queue or
    blockers). Then the applications, blockers, mismatches, snapshot, what is

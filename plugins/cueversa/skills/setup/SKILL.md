@@ -24,11 +24,15 @@ being asked for anything optional. So setup has two parts.
    confirm in one or two taps).
 5. Pick two or three places to look for jobs (Phase 4d, short version: recommend
    the best two for their field, offer "show me more").
-6. A first search, limited to a few sources, and show what was found.
+6. **Job alerts to your email (recommended)**, Phase 4g: LinkedIn job alerts for
+   most fields, plus alerts from any board they picked that offers them. This
+   includes connecting Gmail, which alerts need. Skippable, but recommend it:
+   "This is the easiest way to keep new jobs coming in every day."
+7. A first search, limited to a few sources, and show what was found.
 
 Open with: "I'll get you set up in about 10 minutes, and you'll see your first
 matching jobs at the end. We can add the extras after that." Make a short task
-list with those six steps.
+list with those seven steps.
 
 **Level up (after they've seen results, one at a time, each optional):** offer a
 menu with one line on what each gives them, recommended order first:
@@ -350,12 +354,64 @@ Follow `../../shared/linkedin-filters.md`.
    filters, copy the resulting URL into the `linkedin_jobs` channel, and report
    how many results the first page shows. Without Chrome: give the user the
    checklist and ask them to paste the URLs back.
-3. Ask whether to turn each search into a LinkedIn job alert with daily email.
-   Toggle alerts only after a yes; alerts feed the `linkedin_alerts_email`
-   channel through Gmail.
+3. Alerts: handled in Phase 4g (usually already done in the quick start).
 4. Easy Apply: explain that Easy-Apply-only roles are carded but not promoted
    unless they turn on `apply.allow_easy_apply`. Suggest turning it on only in
    fields where Easy Apply is the norm (see the pack's note).
+
+### 4g. Job alerts to your email (quick start, recommended)
+
+Alerts bring new jobs to the user's inbox every day, and Cueversa reads them,
+opens each job, and decides which are worth applying to. They need Gmail.
+
+**Explain first:**
+
+> "I'd like to set up job alerts, so LinkedIn emails you new jobs that match
+> what you want every day. I'll read those emails, open each job, and pick out
+> the ones worth applying to. It takes a few minutes."
+
+**1. Gmail first.** If Gmail is not connected, connect it now (one plain line on
+why: "so I can read the job alert emails"), via `SearchMcpRegistry` and
+`SuggestConnectors`. Check which address it is signed in as. Alerts go to the
+email on their LinkedIn account: ask "Is that the email your LinkedIn account
+uses?" If not, either they reconnect Gmail with that address, or they change the
+email address in their LinkedIn settings to the one Gmail is connected to.
+Record it as `answer_bank.identity.alerts_email`. Without Gmail, say plainly that
+alerts would arrive but Cueversa could not read them, and offer to do this later.
+
+**2. Agree the searches.** For each lane, one line per alert, from
+`../../shared/linkedin-filters.md` and the field pack's `linkedin` block:
+keywords (OR between title variants), location and distance, experience level,
+job type, on-site or remote, Easy Apply off. Usually one or two alerts per lane,
+and no more than about six in total, so the emails stay readable. The user
+adjusts in one or two taps.
+
+**3. Create the alerts.**
+
+- **With the Claude extension for Chrome, signed in to LinkedIn:** for each
+  agreed search, open LinkedIn Jobs, enter the keywords and location, click the
+  filters, check they show as applied, switch on "Set alert", choose daily and
+  email if LinkedIn offers the choice, and copy the search URL into the
+  `linkedin_jobs` channel. Tell the user each one as it is done ("Alert 1 of 4
+  is on: Staff Nurse near Southwark"). Switch alerts on only after the user said
+  yes in step 2.
+- **With Claude Duet, or without Chrome:** neither browser is signed in to their
+  LinkedIn, so walk them through it on their own phone or computer, one alert
+  per message: "Open LinkedIn and go to Jobs. Search for **"staff nurse" OR
+  "registered nurse"** in **London**. Tap **All filters** and choose: Date posted
+  **Past 24 hours**, Experience level **Associate** and **Mid-Senior**, Job type
+  **Full-time**. Show results, then switch on **Set alert**. Tell me when it's
+  on." Give exact words and filter names to tap; nothing to interpret. If they
+  want, they can paste the search link back so it is saved too.
+
+**4. Record and enable.** Enable the `linkedin_alerts_email` channel with
+LinkedIn's alert senders, and set `alerts_expected_since` on it to today with the
+number of alerts created. Do the same for any other board alerts they set up
+(`board_email_alerts`, with that board's sender).
+
+**5. Say what happens next:** "Your first alert emails usually arrive within a
+day. Each time I run, I'll read them, open every job, and add the good ones to
+your board. If nothing arrives by tomorrow, I'll tell you why."
 
 ### 4f. Applying
 

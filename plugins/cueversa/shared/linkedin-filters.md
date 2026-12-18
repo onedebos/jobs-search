@@ -71,8 +71,10 @@ For each lane (or lane group), in Claude in Chrome:
    channel through Gmail, which works even when the computer is off. Toggle it
    only after the user says yes.
 
-Without Chrome, write the suggestions as a short checklist the user can click
-themselves, and ask them to paste back the URLs.
+Without Chrome (or in Claude Duet, whose browser is not signed in to LinkedIn),
+walk the user through creating each search and alert themselves, one per
+message, with the exact keywords and filter names to tap (setup Phase 4g), and
+ask them to paste the search link back if they want it saved.
 
 ## Show the user a short plan, not this table
 

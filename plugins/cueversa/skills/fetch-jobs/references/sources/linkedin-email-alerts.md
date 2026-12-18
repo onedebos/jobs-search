@@ -11,6 +11,13 @@ or `application_email` when no separate alerts address is set. Many users have
 two or three Gmail accounts; job-alert digests land in one specific one. Never
 confuse them.
 
+## Alerts that never arrive
+
+When the first alert email is found, write `first_alert_seen` (UTC date) on the
+`linkedin_alerts_email` channel. When the channel has `alerts_expected_since`
+and the search finds nothing at all from LinkedIn's alert senders, say so in the
+report's first lines in plain words, not just as a zero (the digest follows up).
+
 ## Access check (preflight)
 
 **Prefer the Gmail connector** when it is signed in as the alerts address:

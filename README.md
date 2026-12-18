@@ -46,7 +46,12 @@ minutes:
 3. Tell it your field, the roles you want, where you want to work and your pay
    floor. It suggests sensible defaults for your field; you just confirm.
 4. Pick two or three places to look for jobs. LinkedIn is optional.
-5. Claude runs a first search and shows you the best matches on your board.
+5. Set up job alerts (recommended): Claude connects your Gmail, agrees the
+   searches with you, and switches on daily LinkedIn alerts (or walks you
+   through it on your phone). From then on it reads every alert email, opens
+   each job, and picks the ones worth applying to. If the alerts don't arrive,
+   your daily summary tells you why.
+6. Claude runs a first search and shows you the best matches on your board.
 
 Then add extras whenever you like, each explained in plain words first:
 

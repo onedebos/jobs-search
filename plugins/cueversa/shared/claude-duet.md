@@ -66,7 +66,10 @@ Then:
 3. Switch channels that need the user's own browser sign-in to their email-alert
    equivalent where one exists (for example LinkedIn Jobs search to LinkedIn job
    alert emails), with the user's yes. Keep the original channel disabled, not
-   deleted.
+   deleted. **Make sure the alerts actually exist:** if they were not created
+   earlier, walk the user through creating them on their own phone or computer
+   (setup Phase 4g, "With Claude Duet, or without Chrome"), and check Gmail is
+   connected to the address LinkedIn emails.
 4. Ask which times suit them (offer the defaults below in one tap), then give
    them the filled-in routine to paste into Duet (below). Do not create
    computer-based scheduled tasks for the same work; if some already exist,

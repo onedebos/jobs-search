@@ -42,6 +42,10 @@ custom channel.
   required and sent to the user in the end-of-day email.
 - `last_success` / `last_failure`: written by each run, so a channel that keeps
   failing shows up in the weekly review instead of silently producing zero.
+- `alerts_expected_since`, `alerts_created`, `first_alert_seen` (email_alerts
+  channels): set by setup when alerts are created; `first_alert_seen` is written
+  by the first run that finds an alert email. The digest uses them to tell the
+  user if alerts never arrive.
 
 ## How a run works a channel, by kind
 
