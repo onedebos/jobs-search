@@ -28,8 +28,8 @@ apply to anything. Read `../../shared/pipeline-rules.md` and
 3. **Evidence.** A role counts as verified only when its Notes carry a
    confirmation page or email. Otherwise report "applied, evidence not recorded".
 4. **Blockers and failed attempts today**, with the blocker text.
-5. **Pipeline snapshot**, counts only: Ready to Apply queue size and how many
-   were promoted today; interviews and rejections recorded today; follow-ups due
+5. **Pipeline snapshot**, counts only: jobs marked Apply, Skip and Needs you
+   today; CVs built today; Ready to Apply queue size; interviews and rejections recorded today; follow-ups due
    tomorrow; every card currently at Interview or Offer with its latest note.
    Do not read email here; replies are the replies skill's job.
 6. **Account walls.** Cards with flag External registration required, Status
@@ -47,6 +47,11 @@ apply to anything. Read `../../shared/pipeline-rules.md` and
      200 words.
    - Gmail unavailable or the email setting off: list the same roles and
      portal URLs in the digest itself and say why no email went.
+6a. **Stranded decisions.** From the "To build" view: every card with Decision
+   `Apply`, no Folder, and `Decided` more than 24 hours ago. Name each one
+   ("Marked to apply but no CV yet: Staff Nurse at X, since Tuesday") and the
+   likely reason (the CV builder hasn't run, ran out of time, or hit a
+   problem). This is a defect, so it goes near the top.
 6b. **Job alerts arriving?** For each enabled `email_alerts` channel with
    `alerts_expected_since` set and no `first_alert_seen`: if more than about 30
    hours have passed, search Gmail once (read-only) for the channel's senders.

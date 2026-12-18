@@ -30,6 +30,10 @@ an empty Fit Score does not prove the JD was never read.
 Use `report_run_log` and `report_scan_results` for per-task and per-source
 numbers. Say plainly whether the current schedule keeps up.
 
+**Decide-to-build lag**: for cards marked Apply this week, the median and worst
+hours from `Decided` to a built CV, and any still stranded. A growing lag means
+the CV builder needs more runs or a bigger `run.packs_per_run`.
+
 ## 2. Conversion
 
 For every card at Applied, Recruiter Call, Interview, Offer or Closed: the share

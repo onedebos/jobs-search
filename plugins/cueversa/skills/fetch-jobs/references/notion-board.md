@@ -35,8 +35,10 @@ Property names are read from `identity.notion.property_map` when a board uses ol
 | 24 | `Notes` | text | Brief, per pipeline-rules section 10 |
 | 25 | `Application Flags` | multi-select | Missing tailored CV, Application blocked, External registration required, Needs manual review, Submitted, Rejected, Form Ready |
 | 26 | `Industry` | multi-select | Optional, from `profile.industries` (1.x boards call this `Sector`) |
+| 27 | `Decision` | select | Apply, Skip, Needs you. Set by sourcing; the CV builder packs `Apply` cards. Older boards get this property added once by setup |
+| 28 | `Decided` | date | When the Decision was set; the 24-hour stranding check uses it |
 
-## Saved views (create all four, record their view:// URLs in config)
+## Saved views (create all five, record their view:// URLs in config)
 
 | View | Filter | Sort | Used by |
 |---|---|---|---|
@@ -44,6 +46,7 @@ Property names are read from `identity.notion.property_map` when a board uses ol
 | Ready to Apply | Status = Ready to Apply, Application Flags does not contain External registration required or Needs manual review | Fit Score descending | apply |
 | Active and Applied | Status in (Applied, Recruiter Call, Interview, Offer) | Last Touch descending | replies, digest |
 | Sync | all cards | Last Edited descending | weekly review's Supabase sync |
+| To build | Decision = Apply, Folder is empty, Application Flags does not contain External registration required | Decided ascending | CV builder, digest stranding check |
 
 ## Status lifecycle
 

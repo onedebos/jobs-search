@@ -20,6 +20,9 @@ Read first: `../../shared/pipeline-rules.md` (the rules),
 - **No argument / scheduled**: a full run over the enabled `config.channels`.
 - **A channel id or name** ("ats", "NHS Jobs", "Indeed alerts"): that channel
   only.
+- **A channel kind** ("email_alerts", "chrome channels"): every enabled channel
+  of that kind. The focused routines use this (see
+  `../autopilot/references/scheduling.md`).
 - **"Add <board> as a channel"**: hand over to `cueversa:setup` section 4d for
   that one channel, then run it once.
 - **A job URL or pasted JD**: evaluate that one role through the same per-role
@@ -134,13 +137,20 @@ clock so every lane is covered daily with no stored cursor:
    review rather than rewriting the extraction.
 6. **Reserve, card, confirm**: `reserve_or_resolve`, handle the five outcomes,
    create the Notion card (fields below), `confirm_notion`.
-7. **Pack** with `cueversa:apply-pack` rules (`../apply-pack/SKILL.md`),
-   including the CV gate. Pack in this run.
-8. **Promote** when pipeline-rules section 6 holds: Status Ready to Apply, CV
-   Variant and Folder filled, then immediately `update_status(...,
-   'ready_to_apply', ...)` in Supabase.
-9. Otherwise card it at Backlog with the one-line reason, and the account-wall
-   line where relevant.
+7. **Decide.** Set the card's Decision per pipeline-rules section 6:
+   - `Apply`: criteria 1 to 4 hold. Notes name the evidence match, the
+     reachability signals and how they were checked, and the honest gap.
+     Status stays Backlog until the CV builder promotes it.
+   - `Skip`: a gate failed or the role is not worth it; the one-line reason.
+   - `Needs you`: arguable, a suspected duplicate, or a required question the
+     answer bank cannot answer; say exactly what is needed from the user.
+   Account walls: Decision `Apply` is fine if the role is good, plus the flag
+   External registration required and the portal line (they go to the
+   account-wall email, not the CV builder's queue).
+8. **Build only if this run is allowed to.** By default sourcing stops at the
+   decision and the CV builder (`cueversa:apply-pack`, build mode) packs and
+   promotes. Pack in this run only when `run.decide_and_build_same_run` is true,
+   when the user evaluates a single job by hand, or when they ask.
 
 ### Card fields
 
@@ -166,9 +176,10 @@ rejected identities if any).
 0. Connectors missing this run; rotation line (D, S, K, groups searched, groups
    not covered) if groups were used.
 1. Backlog arrears: pulled, promoted, held, unreachable.
-2. **Promoted to Ready to Apply**: company and title, link, type and contract
-   terms, pay (stated or estimated), location, priority, fit score, evidence
-   match, honest gap, CV coverage %. Or a plain zero stated as either "nothing
+2. **Marked Apply** (waiting for the CV builder): company and title, link, type
+   and contract terms, pay (stated or estimated), location, priority, how well
+   it matches and why, the honest gap. Then Skip and Needs you counts, with
+   Needs you items listed. Or a plain zero stated as either "nothing
    fresh matched in fully scanned sources" or "coverage incomplete".
 3. Channel accounting, one line per channel: seen, already known (each named with company,
    role, Supabase status), JDs read, carded, promoted.
@@ -178,8 +189,8 @@ rejected identities if any).
 6. Freshness-unverified candidates and what happened to each.
 7. Required form questions with no answer in the answer bank, verbatim.
 8. Arguable gates, one line each.
-9. Defects: a role that qualified but was not packed; a pack whose PDF did not
-   reach Drive; Supabase promotion mismatches; "no usable identity" roles.
+9. Defects: a pack whose PDF did not reach Drive (if this run packed);
+   Supabase promotion mismatches; "no usable identity" roles.
 10. New ATS boards added; leads-sheet rows needing a manual status update.
 11. Channels skipped (app not connected, disabled) or failing, with the
     reason, and any board that blocks automated reads where its email alerts

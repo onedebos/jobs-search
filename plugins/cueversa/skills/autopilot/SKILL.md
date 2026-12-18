@@ -1,6 +1,6 @@
 ---
 name: autopilot
-description: Run the whole Cueversa loop end to end, or install it as recurring scheduled tasks. In a run, it chains the other skills in order (fetch-jobs to source, gate, pack and promote; apply to submit the Ready to Apply queue; replies to sweep the inbox; digest to summarise) and ends with one combined report. With "schedule", it installs or updates the split set of Cueversa scheduled tasks (sourcing, LinkedIn, contracts, apply, replies, digest, weekly review) based on which apps are connected. Use when the user says "run the loop", "source and apply", "go autonomous", "run my daily job search", "set up the schedule", "automate my job search", or "change my schedule". Never creates accounts, handles passwords, solves CAPTCHAs or invents answers.
+description: Run the whole Cueversa loop end to end, or install it as recurring routines. In a run, it chains the skills in order (review-alerts and fetch-jobs decide Apply, Skip or Needs you on each job; apply-pack builds CVs for the Apply ones; apply submits; replies sweeps the inbox) and ends with one combined report. With "schedule", it installs or updates separate single-purpose routines (standard or focused set: find jobs, review alerts, build CVs, apply, replies, daily summary, weekly review), or gives a Claude Duet routine to paste. Use for "run the loop", "go autonomous", "set up the schedule", "change my schedule".
 ---
 
 # autopilot: the whole loop, or the schedule that runs it
@@ -16,14 +16,17 @@ let one stage eat another's time: if sourcing runs long, cut it, do not skip
 applying.
 
 1. **Preflight**: config from Drive; connectors checked; missing apps named.
-2. **Source**: `cueversa:fetch-jobs` (backlog arrears, then the ATS registry,
-   then the other configured sources), with a reduced budget (about half the
-   usual JD reads) so later stages have time.
-3. **Apply**: `cueversa:apply` on the Ready to Apply queue, including anything
+2. **Decide**: `cueversa:review-alerts` if there are alert channels, then
+   `cueversa:fetch-jobs` on the other channels (backlog arrears first), with a
+   reduced budget (about half the usual job description reads) so later stages
+   have time. Every job gets Apply, Skip or Needs you.
+3. **Build**: `cueversa:apply-pack` in build mode on the jobs marked Apply that
+   have no CV yet.
+4. **Apply**: `cueversa:apply` on the Ready to Apply queue, including anything
    just promoted. Needs Chrome; without it, prepare and stop at Form Ready.
    Submits only if `apply.auto_submit` is true or the user says so now.
-4. **Replies**: `cueversa:replies` (needs Gmail or Chrome).
-5. **Report**, combined, in this order:
+5. **Replies**: `cueversa:replies` (needs Gmail or Chrome).
+6. **Report**, combined, in this order:
    1. Submitted, with confirmation evidence.
    2. Promoted and waiting, with why each did not go (not authorised, blocker,
       out of budget).

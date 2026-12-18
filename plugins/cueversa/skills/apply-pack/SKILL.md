@@ -1,6 +1,6 @@
 ---
 name: apply-pack
-description: Build submit-ready application packs, in bulk from the top of the Notion pipeline or for one role from a job link, pasted JD or card. Each pack is a numbered Career/NNN_Company_Role folder in Drive with the JD verbatim, a CV tailored from the user's evidence bank to the Cueversa CV writing standard and gated by cv_quality.py, the rendered PDF, a requirement map, a role brief and a recruiter reply when there is a named recruiter; then promotes the card to Ready to Apply when the promotion rule holds. Use when the user wants to prep, pack or tailor applications ("prep the top 5", "make a pack for this role", "tailor my CV for this job", "what should I apply to next"), or pastes a JD or recruiter email. Never submits.
+description: Build submit-ready application packs: as the CV builder routine for every job marked Apply, in bulk from the top of the pipeline, or for one role from a job link, pasted JD or card. Each pack is a numbered Career/NNN_Company_Role folder in Drive with the JD verbatim, a CV tailored from the user's evidence bank to the Cueversa CV writing standard and gated by cv_quality.py, the rendered PDF, a requirement map, a role brief and a recruiter reply when there is a named recruiter; then promotes the card to Ready to Apply when the promotion rule holds. Use when the user wants to prep, pack or tailor applications ("prep the top 5", "make a pack for this role", "tailor my CV for this job", "what should I apply to next"), or pastes a JD or recruiter email. Never submits.
 ---
 
 # apply-pack: tailored, gated, complete packs
@@ -18,7 +18,14 @@ Read `../../shared/pipeline-rules.md`, `../../shared/cv-writing-standard.md` and
   Supabase dedupe, hard gates, score, reserve, card, confirm). Then pack.
 - **Bulk**: "prep the top N". Build the queue per `references/queue_rules.md`
   from Identified and held Backlog cards, highest Fit Score first, and pack N.
-- **Called from fetch-jobs**: pack the role in hand, same rules.
+- **Build mode (the CV builder routine)**: every card with Decision `Apply`,
+  no Folder, and no account-wall flag, oldest decision first, up to
+  `run.packs_per_run` (default 6). Read it through the "To build" saved view.
+  If the queue is longer than one run can do, say how many are left; never
+  skip one silently. A card whose job is now dead gets Decision `Skip` with
+  the reason.
+- **Called from fetch-jobs** (only when deciding and building in one run): pack
+  the role in hand, same rules.
 
 ## Per pack
 

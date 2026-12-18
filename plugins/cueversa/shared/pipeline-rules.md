@@ -110,11 +110,24 @@ is confirmed live on the employer's page and nothing shows it is stale: write
 "freshness unverified". Where an ATS may or may not need an account (for example
 SuccessFactors), open the apply page and find out; never hold on an assumption.
 
-**There is no promotion cap.** **Pack in the same run**: a role that qualifies is
-packed and promoted in the run that finds it. "Deferred to a packing pass" is a
-defect to name in the report.
+**There is no promotion cap.**
 
-Anything harder is carded at Backlog with a one-line reason:
+**Decide, then build.** Sourcing runs decide; a separate CV builder builds.
+A sourcing run that finds a role passing criteria 1 to 4 sets the card's
+**Decision** to `Apply` (with the evidence match and reachability in Notes) and
+stops there. `cueversa:apply-pack` in build mode (the CV builder routine) then
+packs every `Apply` card with no Folder, runs the CV gate, and promotes to Ready
+to Apply when criterion 5 also holds. Other decisions: `Skip` (a gate failed or
+not worth it, with the one-line reason) and `Needs you` (an arguable gate, an
+unanswered required question, a suspected duplicate).
+
+**Nothing is left stranded.** An `Apply` card still without a Folder 24 hours
+after it was decided is a defect: the digest and weekly review name it. When
+`run.decide_and_build_same_run` is true (or the user runs fetch-jobs by hand on
+one job), the same run packs straight after deciding, as Cueversa 1.x did.
+
+Anything harder is carded at Backlog with a one-line reason (Decision `Skip` or
+`Needs you`):
 
 - Workday and any **account wall**, including channels marked
   `account_wall: true` (government, health service and school portals, some

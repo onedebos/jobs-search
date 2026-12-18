@@ -15,7 +15,8 @@
         "ready_to_apply": null,
         "active_and_applied": null,
         "sync": null,
-        "_note": "view:// URLs of the saved views setup creates. Skills read the board through these in view mode."
+        "_note": "view:// URLs of the saved views setup creates. Skills read the board through these in view mode.",
+        "to_build": null
       },
       "property_map": {
         "_note": "Board property names when they differ from the 2.x defaults. Setup fills this when it adopts an existing board.",
@@ -247,7 +248,12 @@
     "boards_per_ats_sweep": 20,
     "max_post_searches_per_run": 6,
     "account_wall_email": true,
-    "timezone": "example: Europe/London"
+    "timezone": "example: Europe/London",
+    "decide_and_build_same_run": false,
+    "packs_per_run": 6,
+    "_decide_note": "false (default): sourcing routines only decide (Apply / Skip / Needs you) and the CV builder routine packs Apply cards. true: one run decides and packs, as in 1.x.",
+    "schedule_profile": "standard",
+    "_schedule_note": "standard: one search routine per access type. focused: one routine per job (company job feeds, alerts review, other boards, browser sites). See autopilot/references/scheduling.md."
   },
   "apply": {
     "auto_submit": false,

@@ -184,7 +184,7 @@ Do each step lazily: find before create.
 1. **Drive folders.** Find or create a `Cueversa` folder with `cv/` and `packs/`
    inside. Record the three folder ids in `identity.drive`.
 2. **Notion board.** Find a database titled `Job Pipeline`, else create it with
-   the schema in `../fetch-jobs/references/notion-board.md`, then create the four
+   the schema in `../fetch-jobs/references/notion-board.md`, then create the five
    saved views and record their `view://` URLs in `identity.notion.views`. If an
    existing board lacks properties or options, add them once and say so. If it
    uses older names (`Tech Stack`, `IR35`, `Sector`), keep them and record them
@@ -452,6 +452,15 @@ existing task has it).
      routine to paste into Duet. Stop here; no scheduled tasks are created.
    - "Scheduled routines in Claude" (works for everyone): continue below.
    - "Only when I ask": set `runtime.mode` to `manual`; nothing is scheduled.
+
+   Then ask which set (`run.schedule_profile`), standard first:
+   - "Standard": one search routine for cloud sources (and one for sites that
+     need your sign-in, if any), a CV builder, applications, replies, a daily
+     summary and a weekly review. Recommended for most people.
+   - "Focused": search split into separate routines that each do one job:
+     company job pages, a job alerts review, other job boards, and sites that
+     need your sign-in. Best when they watch many sources, or when one search
+     routine keeps running out of time.
 
    For scheduled routines, offer to install the recurring loop with `cueversa:autopilot` ("schedule").
    Show the proposed tasks and times from

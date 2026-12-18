@@ -93,14 +93,24 @@ through it.
 | Skill | What it does |
 |---|---|
 | `setup` | Connect apps, build the foundations, curate the CV, set targets |
-| `fetch-jobs` | Source from your chosen channels; dedupe; gate; score; pack; promote |
-| `apply-pack` | Build a tailored, gated application pack for one role or the top of the queue |
+| `fetch-jobs` | Search your chosen channels; check repeats and deal-breakers; mark each job Apply, Skip or Needs you |
+| `review-alerts` | Read your job-alert emails, open every job, and mark each one Apply, Skip or Needs you |
+| `apply-pack` | The CV builder: tailored, checked CV and application folder for every job marked Apply (or one role you name) |
 | `apply` | Submit Ready to Apply cards through guest ATS forms with Claude in Chrome |
 | `replies` | Move cards from hiring-team emails: interviews, rejections, offers |
 | `provide-update` | Log one email or interview transcript by hand, with a debrief |
 | `digest` | End-of-day summary, plus an email of roles behind signup walls |
 | `weekly-review` | Numbers, conversion, what is working, reconciliation, proposals |
 | `autopilot` | Run the whole loop now, or install it as scheduled tasks |
+
+## How the routines split the work
+
+Each routine does one job, at its own times, so a slow step never holds up the
+others: finding jobs (or, in the focused set, separate routines for company job
+pages, job alerts, other boards and sign-in sites) only decides Apply, Skip or
+Needs you; the CV builder then prepares the Apply jobs; the apply routine sends
+them; replies, a daily summary and a weekly review run on their own. The daily
+summary flags any job marked Apply that still has no CV after a day.
 
 ## How it decides
 

@@ -93,32 +93,42 @@ Keep it short: the rules live in the plugin, and every run reads the config from
 Drive.
 
 ```
-Please set up my Cueversa job search routine (times are <TIMEZONE>):
+Please set up my Cueversa job search routines (times are <TIMEZONE>):
 
-1. Find jobs: every day at <TIME_A> and <TIME_B>, use the Cueversa fetch-jobs
-   skill on my enabled job channels, then the apply-pack skill on anything that
-   qualifies. Don't apply in this step. Only message me if there are new jobs
-   ready for me, with the top three.
+1. Review job alerts: every day at <TIME_ALERTS>, use the Cueversa
+   review-alerts skill. Read my new job alert emails, open every job, and mark
+   each one Apply, Skip or Needs you on my board. Don't build CVs or apply.
 
-2. Apply: every day at <TIME_C> and <TIME_D>, use the Cueversa apply skill on my
-   Ready to Apply jobs, using your own browser. Ask me before each submission.
-   Tell me what went out and anything that needs me.
+2. Find jobs: every day at <TIME_A> and <TIME_B>, use the Cueversa fetch-jobs
+   skill on my other enabled job channels. Mark each job Apply, Skip or Needs
+   you. Don't build CVs or apply.
 
-3. Replies: whenever you check my email, if a message is about one of my job
+3. Build CVs: every day at <TIME_BUILD_1> and <TIME_BUILD_2>, use the Cueversa
+   apply-pack skill in build mode on every job marked Apply that has no CV yet.
+   Don't apply.
+
+4. Apply: every day at <TIME_C> and <TIME_D>, use the Cueversa apply skill on
+   my Ready to Apply jobs, using your own browser. Ask me before each
+   submission. Tell me what went out and anything that needs me.
+
+5. Replies: whenever you check my email, if a message is about one of my job
    applications (an interview, a rejection, an offer, a recruiter asking
    something), use the Cueversa replies skill to update my job board. Tell me
    about interviews and offers straight away. Never reply to employers for me.
 
-4. Daily summary: every day at <TIME_E>, use the Cueversa digest skill and send
+6. Daily summary: every day at <TIME_E>, use the Cueversa digest skill and send
    me the summary.
 
-5. Weekly review: every <DAY> at <TIME_F>, use the Cueversa weekly-review skill
+7. Weekly review: every <DAY> at <TIME_F>, use the Cueversa weekly-review skill
    and send me the report.
+
+Run each of these as its own routine, so each one does only its own job.
 ```
 
-Suggested defaults to offer (the user can change them): find jobs 09:00 and
-14:00, apply 10:00 and 15:00, summary 19:00, weekly review Sunday 17:00, in
-their timezone. Fields with slow-moving postings (academia, executive, some
+Suggested defaults to offer (the user can change them): review alerts 08:00,
+find jobs 09:00 and 14:00, build CVs 10:00 and 15:00, apply 11:00 and 16:00,
+summary 19:00, weekly review Sunday 17:00, in their timezone. Leave out part 1
+if they have no alert channels. Fields with slow-moving postings (academia, executive, some
 public sector) can drop to one search a day.
 
 ## Usage
