@@ -55,7 +55,19 @@ Then add extras whenever you like, each explained in plain words first:
 - Supabase, a free database that stops you applying to the same job twice;
 - the Claude extension for Chrome, so Claude can submit forms for you;
 - better LinkedIn searches and daily alerts;
-- a routine that runs everything for you every day.
+- a routine that runs everything for you every day. **If you have Claude
+  Duet**, Cueversa gives you a ready-made routine to paste into Duet: it then
+  searches, applies in its own cloud browser and watches your email, with your
+  computer off.
+
+### Claude Duet
+
+If you have Claude Duet (Pro, Max, Ultra and Team plans in most countries;
+individual accounts in the UK, EEA and Switzerland are on a waitlist), setup
+suggests running Cueversa there. Duet asks you before each application goes
+out, unless you set a rule saying it doesn't need to. Sites that need you signed in, such as
+LinkedIn search, switch to their email alerts, since Duet's browser isn't signed
+in to your accounts.
 
 ### Do I need Supabase?
 

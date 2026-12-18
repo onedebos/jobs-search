@@ -1,7 +1,7 @@
 {
   "name": "cueversa",
-  "version": "2.1.0",
-  "description": "Job search on autopilot for any field and role, on your own Notion, Google Drive, Gmail and Supabase. Pick the job boards to watch, get LinkedIn filter suggestions, and let Claude find roles, check them, tailor a CV that never invents anything, apply where no account is needed, and track replies.",
+  "version": "2.2.0",
+  "description": "Job search on autopilot for any field and role, on your own Notion, Google Drive, Gmail and Supabase. Pick the job boards to watch, get LinkedIn filter suggestions, and let Claude find roles, check them, tailor a CV that never invents anything, apply where no account is needed, and track replies. Runs in Claude Duet if you have it.",
   "author": {
     "name": "onedebos",
     "url": "https://github.com/onedebos"

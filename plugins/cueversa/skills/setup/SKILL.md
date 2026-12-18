@@ -43,7 +43,10 @@ menu with one line on what each gives them, recommended order first:
 - "Fill in forms for me" (Claude extension for Chrome) and the auto-submit choice
   (Phase 4f).
 - "Better LinkedIn searches" (Phase 4e), if they use LinkedIn.
-- "Run it for me every day" (Phase 5, scheduling).
+- "Run it for me every day" (Phase 5, scheduling). If the user has Claude Duet,
+  or might, recommend "Run it in the cloud with Claude Duet" here instead: no
+  computer needs to stay on, and Duet fills in forms in its own browser. See
+  `../../shared/claude-duet.md`.
 
 The user can stop after the quick start and come back any time by saying "set up
 Cueversa" again.
@@ -86,6 +89,8 @@ offered in level up, never pushed during the quick start.
    - Gmail: "lets me spot interview invites and rejections and update your board"
    - Supabase: "a free database that stops me applying to the same job twice"
    - Claude extension for Chrome: "lets me fill in application forms for you"
+   - Claude Duet, if they have it: "runs all of this in the cloud and fills in
+     forms in its own browser, so your computer doesn't need to be on"
 
 4. **When the user picks one in level up**: Gmail and Supabase through
    `SearchMcpRegistry` and `SuggestConnectors`; Chrome by telling them to install
@@ -338,7 +343,16 @@ existing task has it).
    takes a few minutes." Show the best three in plain words with why each fits.
    In the quick start, roles are carded and scored but not packed unless the
    user asks: packing needs the fuller CV work in level up.
-2. **Scheduling (level up).** Offer to install the recurring loop with `cueversa:autopilot` ("schedule").
+2. **Scheduling (level up).** First ask how they want it to run, recommended
+   option first:
+   - "In the cloud with Claude Duet" (if they have it or can get it): follow
+     `../../shared/claude-duet.md`: set `runtime.mode` to `duet`, switch
+     sign-in-only channels to their email alerts, and give them the filled-in
+     routine to paste into Duet. Stop here; no scheduled tasks are created.
+   - "Scheduled routines in Claude" (works for everyone): continue below.
+   - "Only when I ask": set `runtime.mode` to `manual`; nothing is scheduled.
+
+   For scheduled routines, offer to install the recurring loop with `cueversa:autopilot` ("schedule").
    Show the proposed tasks and times from
    `../autopilot/references/scheduling.md`, grouped by the channels the user
    chose and adapted to what is connected: no Gmail means no replies task and no

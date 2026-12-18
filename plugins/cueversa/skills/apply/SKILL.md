@@ -43,13 +43,24 @@ flagged `[SCORE AMBIGUITY]` and skipped.
    form and tell the user plainly: "Before I can fill in applications, I need a
    few details like your phone number and right to work. Say 'set up Cueversa'
    and pick 'Get applications ready to send'."
-2. **Browser**: Claude in Chrome tools (`mcp__claude-in-chrome__*`, load with
-   ToolSearch in one call including `file_upload` and `form_input`; read the
-   chrome-browser skill if listed). No browser in this run: report "execution
-   pending, browser not available", do nothing else, and say this is normal,
-   not a pipeline failure.
+2. **Browser**, in `runtime.browser_order` (default: cloud browser, then Claude
+   in Chrome):
+   - **Cloud browser** (Claude Duet's own browser, or any remote browser this
+     run has): preferred in Duet, since it needs nothing on the user's computer.
+     Guest forms need no sign-in, which suits it. On the first form of a run,
+     check it can attach a file; if it cannot, use Chrome for upload steps if
+     reachable, otherwise record `[EXECUTION CAPABILITY GAP] file upload` and
+     move on. See `../../shared/claude-duet.md`.
+   - **Claude in Chrome** (`mcp__claude-in-chrome__*`, load with ToolSearch in
+     one call including `file_upload` and `form_input`; read the chrome-browser
+     skill if listed).
+   - Neither in this run: report "execution pending, browser not available", do
+     nothing else, and say this is normal, not a pipeline failure.
 3. **Auto-submit**: `apply.auto_submit` true means the user authorised the final
-   click when every gate passes. False: prepare forms and stop at Form Ready.
+   click when every gate passes. In Duet, Duet may still ask the user to approve
+   each submission: that approval is the final click, so wait for it rather than
+   treating the pause as a blocker, and if the run ends first, leave the card at
+   Form Ready. False: prepare forms and stop at Form Ready.
    In an interactive run, the user saying "submit it" for a named card counts.
 4. Supabase: `run_id = 'apply-<UTC>'`, `log_run_start(..., 'application')`.
 

@@ -4,6 +4,13 @@ Cueversa runs as a handful of scheduled tasks, each owning one job. Splitting th
 work is deliberate: one long run that sources, packs and submits runs out of time
 and drops whole sources, and a failure in one stage takes the others down with it.
 
+**If the user has Claude Duet**, prefer it: Duet runs the same work as routines
+in the cloud and fills in forms in its own browser, so nothing is tied to the
+user's computer. Do not create the tasks below; give the user the filled-in
+routine to paste into Duet from `../../../shared/claude-duet.md`. Create the
+tasks below only for users without Duet, or for one Chrome task covering sites
+that need the user's own sign-in, if they want it.
+
 Create these with the session's scheduled-task tools (`create_trigger` or
 equivalent). Never with local cron tools, which die with the session. Call them
 "scheduled tasks" when talking to the user.

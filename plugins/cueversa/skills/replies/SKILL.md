@@ -25,6 +25,9 @@ first, it carries the decisions) and `alerts_email` if different.
 - Neither available for an inbox: say so in one line and keep that inbox's
   window for next time. Do not spend the run trying other routes.
 
+In Claude Duet, this skill runs from Duet's email check-ins through the same
+Gmail connector, with the same rules.
+
 ## Window
 
 Everything since the last **successful** sweep of that inbox, tracked per inbox

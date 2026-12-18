@@ -50,7 +50,17 @@
     "gmail": null,
     "supabase": null,
     "claude_in_chrome": null,
-    "checked_on": null
+    "checked_on": null,
+    "claude_duet": null
+  },
+  "runtime": {
+    "mode": "scheduled_tasks",
+    "_mode_options": "scheduled_tasks: Claude scheduled tasks, with Chrome on the user's computer for forms. duet: Claude Duet routines and Duet's cloud browser, nothing needs the user's computer. manual: the user runs skills by asking.",
+    "browser_order": [
+      "cloud_browser",
+      "claude_in_chrome"
+    ],
+    "_browser_note": "Forms use the first browser in this list that this run has and that can do the step. In duet mode the cloud browser comes first; in scheduled_tasks mode Claude in Chrome usually is the only one."
   },
   "profile": {
     "field_packs": [

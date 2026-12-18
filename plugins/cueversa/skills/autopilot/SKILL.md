@@ -37,6 +37,10 @@ Each stage obeys its own skill's rules exactly; autopilot adds no shortcuts.
 
 ## Mode 2: "schedule"
 
+If `runtime.mode` is `duet`, or the user says they have Claude Duet, do not
+create scheduled tasks: follow `../../shared/claude-duet.md` and give them the
+filled-in routine to paste into Duet. The steps below are for everyone else.
+
 Install or update the recurring tasks in `references/scheduling.md`.
 
 1. Check connectors (silently) and read the config.
