@@ -5,6 +5,8 @@ description: Source new roles in any field into the Notion job pipeline, then pa
 
 # fetch-jobs: discover, dedupe, gate, score, pack, promote
 
+Everything the user reads (questions, updates, reports, card notes they will see) follows `../../shared/talking-to-the-user.md`: plain words, one line on what is happening and why, technical detail only under a final "Details" heading.
+
 This skill owns sourcing, qualifying, dedupe, packing and promotion. It
 **never applies**: it stops every qualifying role at Ready to Apply for
 `cueversa:apply`.

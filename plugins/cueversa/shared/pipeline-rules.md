@@ -193,6 +193,10 @@ Never write a limitation about the user that they did not state.
 
 ## 13. Report so zero is never ambiguous
 
+Reports follow `talking-to-the-user.md`: the first line says what matters to the
+user in plain words; source counts, run ids and reconciliation go under a final
+"Details" heading.
+
 Every run ends with a report that states, every time, whether a zero means
 "nothing fresh matched in sources that were fully scanned" or "coverage was
 incomplete or a source errored". Lead with the number that matters for the task

@@ -36,25 +36,35 @@ to allow adding marketplaces. The CV renderer installs `fpdf2` and
 
 ## Start here
 
-Say **"set up Cueversa"**. Setup will:
+Say **"set up Cueversa"**. You'll see your first matching jobs in about 10
+minutes:
 
-1. Check which apps are connected and show you a connect card for each missing
-   one (Notion, Google Drive, Gmail, Supabase), plus how to add Claude in Chrome.
-2. Create your Job Pipeline board, Drive folders and the Supabase dedupe layer.
-3. Build your master CV and evidence bank with you through a short interview.
-4. Fill your answer bank (contact details, right to work, pay, screening answers).
-5. Pick your field (or two, if you are changing careers) and suggest lanes,
-   levels, the credentials employers will ask for, and CV conventions for your
-   field and country. You keep, edit or drop every suggestion.
-6. Ask which channels to watch: LinkedIn is one option, alongside your field's
-   own boards (for example NHS Jobs, Tes, jobs.ac.uk, eFinancialCareers),
-   alert emails from any board, recruiters and agencies, employers' careers
-   pages and ATS feeds, a leads sheet or an RSS feed. You can add any other.
-7. If you use LinkedIn, suggest the filters to turn on for each target role
-   (date posted, experience level, job type, on-site or remote, Under 10
-   applicants, In your network, and industry where it helps), build the saved
-   searches with you, and offer to turn them into daily alerts.
-8. Set locations and pay floor, offer a first run, and offer to schedule the loop.
+1. Connect Notion (your job board) and Google Drive (your CVs and application
+   folders). Claude shows you a connect button for each.
+2. Upload your CV. Claude reads it and checks a short summary with you.
+3. Tell it your field, the roles you want, where you want to work and your pay
+   floor. It suggests sensible defaults for your field; you just confirm.
+4. Pick two or three places to look for jobs. LinkedIn is optional.
+5. Claude runs a first search and shows you the best matches on your board.
+
+Then add extras whenever you like, each explained in plain words first:
+
+- a deeper chat about your experience, for better tailored CVs;
+- your application details, so Claude can fill in forms;
+- Gmail, so replies from employers update your board;
+- Supabase, a free database that stops you applying to the same job twice;
+- the Claude extension for Chrome, so Claude can submit forms for you;
+- better LinkedIn searches and daily alerts;
+- a routine that runs everything for you every day.
+
+### Do I need Supabase?
+
+No. Only Notion and Google Drive are required. Without Supabase, Cueversa checks
+your Notion board for repeats before carding or applying. That works well for a
+few applications a day; it misses more reposted jobs, and you should avoid
+running two Cueversa routines at the same moment. Every report says which mode
+it used. You can add Supabase later in about 2 minutes, and Claude walks you
+through it.
 
 ## Skills
 

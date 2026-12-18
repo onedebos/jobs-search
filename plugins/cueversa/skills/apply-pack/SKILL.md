@@ -5,6 +5,8 @@ description: Build submit-ready application packs, in bulk from the top of the N
 
 # apply-pack: tailored, gated, complete packs
 
+Everything the user reads (questions, updates, reports, card notes they will see) follows `../../shared/talking-to-the-user.md`: plain words, one line on what is happening and why, technical detail only under a final "Details" heading.
+
 Read `../../shared/pipeline-rules.md`, `../../shared/cv-writing-standard.md` and
 `../../shared/supabase-layer.md`. Detailed file standards:
 `references/pack_spec.md`. Bulk queue selection: `references/queue_rules.md`.

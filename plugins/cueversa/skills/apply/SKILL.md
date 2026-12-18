@@ -5,6 +5,8 @@ description: The Cueversa browser worker. Takes cards from the Ready to Apply qu
 
 # apply: work the Ready to Apply queue
 
+Everything the user reads (questions, updates, reports, card notes they will see) follows `../../shared/talking-to-the-user.md`: plain words, one line on what is happening and why, technical detail only under a final "Details" heading.
+
 **The only output is submitted applications with real confirmation.** Planning,
 pre-checking several cards and long reports are how this worker fails. Read
 `../../shared/pipeline-rules.md`, `../../shared/supabase-layer.md` ("Applying"),
@@ -36,7 +38,11 @@ flagged `[SCORE AMBIGUITY]` and skipped.
 ## Preflight
 
 1. Config and answer bank from Drive (pipeline-rules section 1). Never trust a
-   local cache as the source of truth.
+   local cache as the source of truth. If the answer bank is missing its
+   essentials (name, application email, phone, right to work), stop before any
+   form and tell the user plainly: "Before I can fill in applications, I need a
+   few details like your phone number and right to work. Say 'set up Cueversa'
+   and pick 'Get applications ready to send'."
 2. **Browser**: Claude in Chrome tools (`mcp__claude-in-chrome__*`, load with
    ToolSearch in one call including `file_upload` and `form_input`; read the
    chrome-browser skill if listed). No browser in this run: report "execution

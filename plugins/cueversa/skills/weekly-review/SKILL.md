@@ -5,6 +5,8 @@ description: The Cueversa weekly review. Computes the week's numbers (applicatio
 
 # weekly-review: numbers, not impressions
 
+Everything the user reads (questions, updates, reports, card notes they will see) follows `../../shared/talking-to-the-user.md`: plain words, one line on what is happening and why, technical detail only under a final "Details" heading.
+
 This is the feedback loop that decides whether the rules work. Compute, do not
 estimate. Read `../../shared/pipeline-rules.md`, `../../shared/supabase-layer.md`
 and `../fetch-jobs/references/notion-board.md` (measurement traps).

@@ -6,51 +6,122 @@ description: Guided setup for Cueversa, for any field or role. Prompts the user 
 # setup: connect, build the foundations, curate the CV
 
 Interactive only. Setup asks questions; nothing else in Cueversa does. Read
-`../../shared/connectors.md` and `../../shared/pipeline-rules.md` first.
+`../../shared/talking-to-the-user.md` first and follow it in everything the user
+sees. Then `../../shared/connectors.md` and `../../shared/pipeline-rules.md`.
 
-Open with one sentence: what setup will do and that it takes about 20 minutes,
-most of it the CV interview. Then create a task list with the phases below.
+## How setup runs: quick start first, then level up
 
-If a config already exists (resolve it per pipeline-rules section 1), say what is
-already set up, run Phase 0 again, and offer only the phases the user wants to
-redo. Never start over on top of an existing setup.
+People should see real jobs on their board within about 10 minutes, before
+being asked for anything optional. So setup has two parts.
+
+**Quick start (about 10 minutes, everyone):**
+
+1. Connect Notion and Google Drive only (Phase 0, required part).
+2. Make the board and folders (Phase 1, steps 1 and 2).
+3. Read their CV and turn it into the facts Cueversa may use (Quick CV, below).
+4. Field, target roles, where they want to work and their pay floor (Phase 4a,
+   4b and 4c, essentials only: recommend from the field pack and ask the user to
+   confirm in one or two taps).
+5. Pick two or three places to look for jobs (Phase 4d, short version: recommend
+   the best two for their field, offer "show me more").
+6. A first search, limited to a few sources, and show what was found.
+
+Open with: "I'll get you set up in about 10 minutes, and you'll see your first
+matching jobs at the end. We can add the extras after that." Make a short task
+list with those six steps.
+
+**Level up (after they've seen results, one at a time, each optional):** offer a
+menu with one line on what each gives them, recommended order first:
+
+- "Tell me more about your experience" (the full CV interview, Phase 2 steps 3
+  to 7): better tailored CVs.
+- "Get applications ready to send" (the answer bank, Phase 3): needed before
+  Cueversa fills in any application form.
+- "Watch my inbox" (Gmail): moves jobs along when employers reply.
+- "Never apply to the same job twice" (Supabase, Phase 0b): extra protection,
+  most useful when applying to lots of jobs.
+- "Fill in forms for me" (Claude extension for Chrome) and the auto-submit choice
+  (Phase 4f).
+- "Better LinkedIn searches" (Phase 4e), if they use LinkedIn.
+- "Run it for me every day" (Phase 5, scheduling).
+
+The user can stop after the quick start and come back any time by saying "set up
+Cueversa" again.
+
+If a config already exists (resolve it per pipeline-rules section 1), say in one
+line what is already set up, re-check the apps, and offer the level-up menu
+showing which items are done. Never start over on top of an existing setup.
+
+## Quick CV (part of quick start)
+
+1. Ask them to upload their CV or paste it, or share it from Drive.
+2. Parse it into `assets/master-cv.template.json` and write `cv-copy.md` from
+   their own CV lines, unchanged: their own words are safe to use as facts.
+3. Show a three-line summary ("I can see 6 years in acute nursing, most recently
+   at X, plus mentoring students. Is that right?") and fix anything they correct.
+4. Write minimal versions so everything downstream works: `cv-lanes.md` with a
+   DEFAULT headline and summary taken from their own CV (their summary or
+   headline, trimmed to 50 to 65 words, shown to them for a yes), and
+   `cv_rules.json` with the spelling locale for their country, the field pack's
+   keyword bank, named terms and headings. Leave the deeper interview, extra
+   lanes and barred claims for level up, and tell them tailored CVs get better
+   after the interview.
 
 ## Phase 0: connect the apps
 
-Goal: every required app connected, every recommended app either connected or
-knowingly skipped.
+Goal in the quick start: Notion and Google Drive connected. The other apps are
+offered in level up, never pushed during the quick start.
 
 1. **Check silently** what is connected, per `connectors.md` ("How to check").
    Use ToolSearch for deferred tools before deciding anything is missing, then
    make one cheap read per app to confirm it answers.
-2. **Show the user one short status list**, for example:
+2. **Required apps.** If Notion or Google Drive is missing, explain in one line
+   each ("Notion holds your job board; Google Drive keeps your CVs and
+   application folders"), then `SearchMcpRegistry` and one `SuggestConnectors`
+   call so they get connect cards. Wait, then re-check. Without both, stop and
+   say why.
+3. **Mention the optional ones once**, in a short list with one plain line each,
+   and say they can add them after seeing their first jobs:
 
-   - Notion: connected
-   - Google Drive: connected
-   - Gmail: not connected (recommended: spots interview invites and rejections and moves your cards)
-   - Supabase: not connected (recommended: stops you ever applying to the same job twice)
-   - Claude in Chrome: not detected (needed to submit applications for you)
+   - Gmail: "lets me spot interview invites and rejections and update your board"
+   - Supabase: "a free database that stops me applying to the same job twice"
+   - Claude extension for Chrome: "lets me fill in application forms for you"
 
-3. **Prompt for what is missing**, in one go: `SearchMcpRegistry` for each missing
-   app, then one `SuggestConnectors` call with every match so the user gets
-   connect cards. For Chrome, tell them to install the Claude in Chrome extension
-   and keep Chrome open when applications should go out.
-4. Ask with AskUserQuestion: "Connect these now, or continue without some?"
-   Options: "I've connected them, check again", "Continue without the optional
-   ones". Re-check only the apps they said they connected.
-5. **Required apps gate the rest.** Without Notion and Google Drive, stop here
-   and explain why in one line each. Without Gmail, Supabase or Chrome, continue
-   and record what will be degraded.
-6. **Gmail account check.** Read which address the Gmail connector is signed in
-   as (list labels or a profile call). Phase 3 asks for the application email;
-   if they differ, tell the user replies will be swept through Chrome for the
-   other inbox, or suggest reconnecting Gmail with the application address.
-7. **Supabase project.** If Supabase is connected, list projects. Ask which to
-   use, offering "a new project just for Cueversa (recommended)" when they have
-   others. Creating a project can cost money: only create one after the user
-   says yes, and say so before doing it.
+4. **When the user picks one in level up**: Gmail and Supabase through
+   `SearchMcpRegistry` and `SuggestConnectors`; Chrome by telling them to install
+   the Claude extension for Chrome and keep Chrome open when applications should
+   go out.
+5. **Gmail account check** (when Gmail is connected). Read which address it is
+   signed in as. If it is not the address they put on applications, say so
+   simply and offer to reconnect Gmail with that address.
 
 Record results in config `connectors_checked` with today's date.
+
+## Phase 0b: Supabase, explained simply (level up)
+
+Only when the user chooses it. Explain first, in their words:
+
+> "Supabase is a free online database. I'd use it to keep a list of every job
+> I've seen, so I never send you the same job twice or apply to it twice, even
+> when the company reposts it. Without it I check your Notion board instead,
+> which works but misses some reposts. Setting it up takes about 2 minutes."
+
+Then walk them through, one step per message, checking each before the next:
+
+1. "Go to supabase.com and sign up (free). Sign in with Google is quickest." Wait.
+2. "Now connect it to Claude: tap the Supabase card below." (`SearchMcpRegistry`
+   with `["supabase"]`, then `SuggestConnectors`.) Wait, then re-check.
+3. List their projects. No projects: "I'll create one called Cueversa on the free
+   plan. OK?" Only create after a yes. Supabase may ask for a cost confirmation
+   even on the free plan: show it, explain it plainly, and proceed only on yes.
+   If they have projects: recommend a new one just for Cueversa.
+4. Install the database (Phase 1 step 3) and say "Done. From now on I'll check
+   every job against this list before doing anything with it."
+5. If their board already has jobs, offer to copy them in (Phase 1 step 4): "so I
+   know about the jobs you already have. This takes a few minutes."
+
+If anything fails, say so plainly and reassure them: "No problem, I'll keep
+using your Notion board to spot repeats. We can try again any time."
 
 ## Phase 1: build the integrations
 
@@ -261,9 +332,13 @@ existing task has it).
 
 ## Phase 5: first run and schedule
 
-1. Offer a first sourcing run now (`cueversa:fetch-jobs`), limited to 5 boards so
-   the user sees cards appear within minutes.
-2. Offer to install the recurring loop with `cueversa:autopilot` ("schedule").
+1. **First search (quick start step 6).** Run `cueversa:fetch-jobs` on the
+   channels just chosen, capped at a few sources and about 5 job descriptions,
+   so cards appear within minutes. Say beforehand: "I'll look for jobs now. This
+   takes a few minutes." Show the best three in plain words with why each fits.
+   In the quick start, roles are carded and scored but not packed unless the
+   user asks: packing needs the fuller CV work in level up.
+2. **Scheduling (level up).** Offer to install the recurring loop with `cueversa:autopilot` ("schedule").
    Show the proposed tasks and times from
    `../autopilot/references/scheduling.md`, grouped by the channels the user
    chose and adapted to what is connected: no Gmail means no replies task and no
@@ -272,9 +347,10 @@ existing task has it).
 
 ## Finish
 
-One short summary: what is connected, what is degraded and why, where the board
-and folder are, and the single next step. List any app the user chose to skip
-with the one thing it would unlock.
+Quick start finishes with what they care about: the jobs found ("I found 5 jobs
+that fit. Here are the top 3, and they're all on your board."), where the board
+is, and the level-up menu. Level-up steps each finish with one line on what
+changed and what is next. Never finish with a list of technical settings.
 
 ## Re-running
 

@@ -5,6 +5,8 @@ description: The Cueversa end-of-day digest. Reports which jobs were applied for
 
 # digest: today, in one screen
 
+Everything the user reads (questions, updates, reports, card notes they will see) follows `../../shared/talking-to-the-user.md`: plain words, one line on what is happening and why, technical detail only under a final "Details" heading.
+
 Mostly read-only: never change a card, a Supabase row or a Drive file, and never
 apply to anything. Read `../../shared/pipeline-rules.md` and
 `../../shared/supabase-layer.md`.

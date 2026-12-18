@@ -15,6 +15,8 @@ description: >-
 
 # provide-update, log an outcome, move the card
 
+Everything the user reads (questions, updates, reports, card notes they will see) follows `../../shared/talking-to-the-user.md`: plain words, one line on what is happening and why, technical detail only under a final "Details" heading.
+
 For inbox sweeps across many roles, use `cueversa:replies`. This skill handles
 one update the user brings by hand. Read `../../shared/pipeline-rules.md` and
 `../../shared/supabase-layer.md` ("Replies").

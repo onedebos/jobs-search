@@ -5,6 +5,8 @@ description: Run the whole Cueversa loop end to end, or install it as recurring 
 
 # autopilot: the whole loop, or the schedule that runs it
 
+Everything the user reads (questions, updates, reports, card notes they will see) follows `../../shared/talking-to-the-user.md`: plain words, one line on what is happening and why, technical detail only under a final "Details" heading.
+
 Two modes. Read `../../shared/pipeline-rules.md` and `../../shared/connectors.md`.
 
 ## Mode 1: run the loop now

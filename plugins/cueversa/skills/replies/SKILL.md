@@ -5,6 +5,8 @@ description: Sweep the user's job-search inboxes for hiring-team replies and mov
 
 # replies: inbox to board
 
+Everything the user reads (questions, updates, reports, card notes they will see) follows `../../shared/talking-to-the-user.md`: plain words, one line on what is happening and why, technical detail only under a final "Details" heading.
+
 Classify and move cards. Do not source, pack or apply. Read
 `../../shared/connectors.md` ("Which inbox"), `../../shared/pipeline-rules.md`
 and `../../shared/supabase-layer.md` ("Replies").
