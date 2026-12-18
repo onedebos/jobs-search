@@ -40,10 +40,11 @@ In an interactive run (setup, or a user-invoked skill):
 3. Say in one plain line per app what it unlocks, taken from the table above.
    Example: "Gmail lets me spot interview invites and rejections in your inbox
    and move the cards for you."
-4. For Claude in Chrome there is no connector card: tell the user to install the
-   Claude in Chrome extension and keep Chrome open when applications should go
-   out. If they have Claude Duet, suggest that instead (`claude-duet.md`): its
-   cloud browser fills in forms without their computer.
+4. For filling in and submitting forms, the user needs **either Claude Duet or
+   the Claude extension for Chrome**. Ask about Duet first (`claude-duet.md`). If
+   they do not have Duet, tell them plainly they need the extension and walk them
+   through installing it, then verify it, per setup Phase 0c. There is no
+   connector card for the extension.
 5. Wait for the user. When they say they have connected it, re-run the check
    from the previous section for that app only.
 

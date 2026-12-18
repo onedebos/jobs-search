@@ -29,8 +29,9 @@ Then say "set up Cueversa".
 No download or zip file is needed: Claude reads the plugin straight from this
 repository, and picks up updates from it.
 
-Needs: Notion and Google Drive connected (setup prompts you); Gmail, Supabase
-and Claude in Chrome recommended. On Team and Enterprise plans an owner may need
+Needs: Notion and Google Drive connected (setup prompts you). To fill in and
+send applications: Claude Duet, or the Claude extension for Chrome. Gmail and
+Supabase recommended. On Team and Enterprise plans an owner may need
 to allow adding marketplaces. The CV renderer installs `fpdf2` and
 `python-docx` the first time it runs.
 
@@ -53,7 +54,10 @@ Then add extras whenever you like, each explained in plain words first:
 - your application details, so Claude can fill in forms;
 - Gmail, so replies from employers update your board;
 - Supabase, a free database that stops you applying to the same job twice;
-- the Claude extension for Chrome, so Claude can submit forms for you;
+- a way for Claude to fill in and send applications: **Claude Duet** if you have
+  it, otherwise **the Claude extension for Chrome** (setup walks you through
+  installing it in about a minute). Without either, Claude still prepares every
+  application for you to send yourself;
 - better LinkedIn searches and daily alerts;
 - a routine that runs everything for you every day. **If you have Claude
   Duet**, Cueversa gives you a ready-made routine to paste into Duet: it then

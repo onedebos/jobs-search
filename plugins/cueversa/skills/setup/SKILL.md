@@ -40,8 +40,10 @@ menu with one line on what each gives them, recommended order first:
 - "Watch my inbox" (Gmail): moves jobs along when employers reply.
 - "Never apply to the same job twice" (Supabase, Phase 0b): extra protection,
   most useful when applying to lots of jobs.
-- "Fill in forms for me" (Claude extension for Chrome) and the auto-submit choice
-  (Phase 4f).
+- "Fill in and send applications for me": sets up how forms get filled
+  (Phase 0c: Claude Duet if they have it, otherwise the Claude extension for
+  Chrome) and the auto-submit choice (Phase 4f). Offer this straight after
+  "Get applications ready to send", since one is no use without the other.
 - "Better LinkedIn searches" (Phase 4e), if they use LinkedIn.
 - "Run it for me every day" (Phase 5, scheduling). If the user has Claude Duet,
   or might, recommend "Run it in the cloud with Claude Duet" here instead: no
@@ -88,19 +90,62 @@ offered in level up, never pushed during the quick start.
 
    - Gmail: "lets me spot interview invites and rejections and update your board"
    - Supabase: "a free database that stops me applying to the same job twice"
-   - Claude extension for Chrome: "lets me fill in application forms for you"
+   - Claude extension for Chrome: "lets me fill in and send application forms
+     for you" (needed for this unless they use Claude Duet)
    - Claude Duet, if they have it: "runs all of this in the cloud and fills in
      forms in its own browser, so your computer doesn't need to be on"
 
 4. **When the user picks one in level up**: Gmail and Supabase through
-   `SearchMcpRegistry` and `SuggestConnectors`; Chrome by telling them to install
-   the Claude extension for Chrome and keep Chrome open when applications should
-   go out.
+   `SearchMcpRegistry` and `SuggestConnectors`; the Chrome extension through the
+   step-by-step install in Phase 0c.
 5. **Gmail account check** (when Gmail is connected). Read which address it is
    signed in as. If it is not the address they put on applications, say so
    simply and offer to reconnect Gmail with that address.
 
 Record results in config `connectors_checked` with today's date.
+
+## Phase 0c: who fills in the forms (level up)
+
+To fill in and submit applications, Cueversa needs a browser it can use. There
+are two ways, and the user needs one of them:
+
+1. **Claude Duet**, if they have it: forms are filled in Duet's own cloud browser
+   and their computer can be off. Follow `../../shared/claude-duet.md`.
+2. **The Claude extension for Chrome**, for everyone else: Claude fills in forms
+   in their own Chrome, on their computer.
+
+Ask "Do you use Claude Duet?" (if not already answered). If yes, go to Duet. If
+no, say it plainly, then prompt the install:
+
+> "Without Claude Duet, I need the Claude extension for Chrome to fill in and
+> send applications for you. It lets me use Chrome on your computer, the same
+> way you would. It takes about a minute to install."
+
+Then, one step per message:
+
+1. "Open Google Chrome on your computer. (If you don't have Chrome, download it
+   from google.com/chrome first.)"
+2. "Go to the Chrome Web Store and search for **Claude**. Install the extension
+   made by Anthropic, then pin it to your toolbar."
+3. "Click the Claude icon in Chrome and sign in with the same Claude account
+   you're using now."
+4. "Tell me when that's done and I'll check I can see your Chrome."
+
+Then verify: load the Claude in Chrome tools with ToolSearch and call the tab
+context (or list-connected-browsers) tool. If it answers, say "I can see your
+Chrome now, so I can fill in applications for you." If not, say what to check in
+plain words (Chrome open, extension signed in to the same account, the computer
+awake) and offer to try again; never mark it as done until the check succeeds.
+Record `connectors_checked.claude_in_chrome` with today's date and set
+`runtime.browser_order` to `["claude_in_chrome"]`.
+
+Tell them the one habit that matters: "Applications go out when Chrome is open
+on your computer. If it's closed, I'll keep them ready and send them next time."
+
+If they decline both Duet and the extension: Cueversa still finds jobs and
+prepares every application (tailored CV, answers, notes) and marks each one
+"ready for you to send". Say so, and that they can add the extension any time by
+saying "set up Cueversa".
 
 ## Phase 0b: Supabase, explained simply (level up)
 

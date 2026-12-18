@@ -54,8 +54,17 @@ flagged `[SCORE AMBIGUITY]` and skipped.
    - **Claude in Chrome** (`mcp__claude-in-chrome__*`, load with ToolSearch in
      one call including `file_upload` and `form_input`; read the chrome-browser
      skill if listed).
-   - Neither in this run: report "execution pending, browser not available", do
-     nothing else, and say this is normal, not a pipeline failure.
+   - Neither in this run:
+     - **Interactive run** (the user asked to apply): tell them plainly, "To fill
+       in and send applications I need either Claude Duet or the Claude extension
+       for Chrome. You don't seem to have either connected right now." If
+       `runtime.mode` is `duet`, suggest running this from Duet. Otherwise offer
+       the extension install from setup Phase 0c ("Want me to walk you through it?
+       It takes about a minute"), and if Chrome was set up before, ask them to open
+       Chrome and check the extension is signed in.
+     - **Scheduled run**: report in one plain line, "Applications are ready but
+       not sent: Chrome wasn't open (or the Claude extension isn't installed)."
+       Say this is normal, not a failure, and do nothing else.
 3. **Auto-submit**: `apply.auto_submit` true means the user authorised the final
    click when every gate passes. In Duet, Duet may still ask the user to approve
    each submission: that approval is the final click, so wait for it rather than
