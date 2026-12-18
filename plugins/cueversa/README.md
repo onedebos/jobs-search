@@ -62,9 +62,10 @@ Then add extras whenever you like, each explained in plain words first:
 
 ### Claude Duet
 
-If you have Claude Duet (Pro, Max, Ultra and Team plans in most countries;
-individual accounts in the UK, EEA and Switzerland are on a waitlist), setup
-suggests running Cueversa there. Duet asks you before each application goes
+If you have Claude Duet (included in Pro, Max, Ultra and Team plans in most
+countries), setup suggests running Cueversa there. To get it, download the
+Claude Duet app from the App Store or Google Play, or open claude.ai/duet, and
+sign in with the same Claude account. Duet asks you before each application goes
 out, unless you set a rule saying it doesn't need to. Sites that need you signed in, such as
 LinkedIn search, switch to their email alerts, since Duet's browser isn't signed
 in to your accounts.

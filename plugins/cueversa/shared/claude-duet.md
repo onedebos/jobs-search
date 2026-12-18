@@ -6,10 +6,10 @@ browser**. When the user has Duet, Cueversa can run entirely in the cloud: no
 computer left on, no Chrome open, no tasks tied to their laptop.
 
 Facts change; check https://support.claude.com/en/articles/17631495 when unsure.
-As of December 2026: Duet is included in Pro, Max, Ultra and Team plans in many
-countries (not Free); individual accounts in the UK, EEA and Switzerland can only
-join a waitlist; Team owners can turn it off for their organisation. It is at
-claude.ai/duet and in the Duet phone and Mac apps. Skills and connectors on the
+As of December 2026: Duet is included in Pro, Max, Ultra and Team plans in most
+countries (not Free), and Team owners can turn it off for their organisation.
+Users get it from the App Store (iPhone, Mac) or Google Play (Android), or at
+claude.ai/duet on the web. Skills and connectors on the
 account carry over to Duet, so Cueversa's skills are available there once the
 plugin is added.
 
@@ -56,10 +56,12 @@ Explain first, in plain words:
 Then:
 
 1. Ask: "Do you use Claude Duet?" Options: "Yes", "No, but I'd like to try it",
-   "No". If "try it": point them to claude.ai/duet and say it is not yet open to
-   individual accounts in the UK, EEA and Switzerland. If they cannot get it,
-   reassure them the normal setup does everything, with their computer handling
-   forms.
+   "No". If "try it": "Download the Claude Duet app from the App Store (iPhone or
+   Mac) or Google Play (Android), or open claude.ai/duet on the web. Sign in with
+   the same Claude account, then come back and say 'set up Cueversa'." If Duet
+   is not available on their plan or account yet, reassure them: the normal
+   setup does everything, with their computer handling forms, and they can
+   switch to Duet later by saying "set up Cueversa" again.
 2. If yes: set `runtime.mode` to `"duet"` in the config.
 3. Switch channels that need the user's own browser sign-in to their email-alert
    equivalent where one exists (for example LinkedIn Jobs search to LinkedIn job
